@@ -1,0 +1,703 @@
+{
+  "dataset_id": "SYN-2026-10-BASE-01",
+  "as_of": "2026-10-31",
+  "snapshot_cutoff": "2026-10-31T23:59:59.999+08:00",
+  "oracle_method": "Independent Python stdlib reference implementation; no imports from application or generator",
+  "human_review": "Pending; machine checks are not human sign-off",
+  "eligible_source_ids": [
+    "DIARY-001",
+    "DIARY-002",
+    "DIARY-003",
+    "DIARY-004",
+    "DIARY-005",
+    "DIARY-006",
+    "DIARY-007",
+    "DIARY-008",
+    "DIARY-009",
+    "DIARY-010",
+    "DIARY-011",
+    "DIARY-012",
+    "DIARY-013",
+    "DIARY-014",
+    "DIARY-015",
+    "DIARY-016",
+    "DIARY-017",
+    "DIARY-018",
+    "DIARY-019",
+    "DIARY-020",
+    "DIARY-021",
+    "DIARY-022",
+    "DIARY-023",
+    "DIARY-024",
+    "DIARY-025",
+    "DIARY-026",
+    "DIARY-027",
+    "DIARY-028",
+    "DIARY-029",
+    "DIARY-030",
+    "DIARY-031",
+    "RISC-001",
+    "RISC-002",
+    "RISC-003",
+    "RISC-004",
+    "RISC-005",
+    "RISC-006",
+    "RISC-007",
+    "RISC-008",
+    "RISC-009",
+    "RISC-010",
+    "RISC-011",
+    "RISC-012",
+    "RISC-013",
+    "RISC-014",
+    "RISC-015",
+    "RISC-016",
+    "RISC-017",
+    "RISC-018",
+    "RISC-019",
+    "RISC-020",
+    "RISC-021",
+    "RISC-022",
+    "RISC-023",
+    "RISC-024",
+    "RISC-025",
+    "RISC-026",
+    "RISC-027",
+    "RISC-028",
+    "RISC-029",
+    "RISC-030",
+    "RISC-031",
+    "RISC-032",
+    "RISC-033",
+    "RISC-034",
+    "RISC-035",
+    "RISC-036",
+    "RISC-037",
+    "RISC-038",
+    "RISC-039",
+    "RISC-040",
+    "SAFE-001",
+    "SAFE-002",
+    "SAFE-003",
+    "SAFE-004",
+    "SAFE-005",
+    "SAFE-006",
+    "SAFE-007"
+  ],
+  "excluded_records": [
+    {
+      "record_id": "DIARY-WIP-001",
+      "reasons": [
+        "WIP"
+      ]
+    },
+    {
+      "record_id": "RISC-WIP-001",
+      "reasons": [
+        "WIP"
+      ]
+    },
+    {
+      "record_id": "RISC-WIP-002",
+      "reasons": [
+        "WIP"
+      ]
+    }
+  ],
+  "inventory": {
+    "total": 81,
+    "published": 78,
+    "wip": 3,
+    "eligible": 78,
+    "eligible_modules": {
+      "RISC": 40,
+      "SiteDiary": 31,
+      "Safety": 7
+    },
+    "safety_inspections": 5
+  },
+  "questions": [
+    {
+      "question_id": "Q1",
+      "question": "How many RISC inspection records and initial requests were there in October?",
+      "expected_result": {
+        "inspection_records": 40,
+        "initial_requests": 38,
+        "inspection_record_source_ids": [
+          "RISC-001",
+          "RISC-002",
+          "RISC-003",
+          "RISC-004",
+          "RISC-005",
+          "RISC-006",
+          "RISC-007",
+          "RISC-008",
+          "RISC-009",
+          "RISC-010",
+          "RISC-011",
+          "RISC-012",
+          "RISC-013",
+          "RISC-014",
+          "RISC-015",
+          "RISC-016",
+          "RISC-017",
+          "RISC-018",
+          "RISC-019",
+          "RISC-020",
+          "RISC-021",
+          "RISC-022",
+          "RISC-023",
+          "RISC-024",
+          "RISC-025",
+          "RISC-026",
+          "RISC-027",
+          "RISC-028",
+          "RISC-029",
+          "RISC-030",
+          "RISC-031",
+          "RISC-032",
+          "RISC-033",
+          "RISC-034",
+          "RISC-035",
+          "RISC-036",
+          "RISC-037",
+          "RISC-038",
+          "RISC-039",
+          "RISC-040"
+        ],
+        "initial_request_source_ids": [
+          "RISC-001",
+          "RISC-002",
+          "RISC-003",
+          "RISC-004",
+          "RISC-005",
+          "RISC-006",
+          "RISC-007",
+          "RISC-008",
+          "RISC-009",
+          "RISC-010",
+          "RISC-011",
+          "RISC-012",
+          "RISC-013",
+          "RISC-014",
+          "RISC-015",
+          "RISC-016",
+          "RISC-017",
+          "RISC-018",
+          "RISC-019",
+          "RISC-020",
+          "RISC-021",
+          "RISC-022",
+          "RISC-023",
+          "RISC-024",
+          "RISC-025",
+          "RISC-026",
+          "RISC-027",
+          "RISC-028",
+          "RISC-029",
+          "RISC-030",
+          "RISC-031",
+          "RISC-032",
+          "RISC-033",
+          "RISC-034",
+          "RISC-035",
+          "RISC-036",
+          "RISC-037",
+          "RISC-038"
+        ],
+        "initial_approved": 35,
+        "all_approved": 37
+      },
+      "source_ids": [
+        "RISC-001",
+        "RISC-002",
+        "RISC-003",
+        "RISC-004",
+        "RISC-005",
+        "RISC-006",
+        "RISC-007",
+        "RISC-008",
+        "RISC-009",
+        "RISC-010",
+        "RISC-011",
+        "RISC-012",
+        "RISC-013",
+        "RISC-014",
+        "RISC-015",
+        "RISC-016",
+        "RISC-017",
+        "RISC-018",
+        "RISC-019",
+        "RISC-020",
+        "RISC-021",
+        "RISC-022",
+        "RISC-023",
+        "RISC-024",
+        "RISC-025",
+        "RISC-026",
+        "RISC-027",
+        "RISC-028",
+        "RISC-029",
+        "RISC-030",
+        "RISC-031",
+        "RISC-032",
+        "RISC-033",
+        "RISC-034",
+        "RISC-035",
+        "RISC-036",
+        "RISC-037",
+        "RISC-038",
+        "RISC-039",
+        "RISC-040"
+      ],
+      "reason": "Count eligible RISC rows; initial requests additionally require reinspection_of=null. A reinspection is a separate event, not a version deduplication rule."
+    },
+    {
+      "question_id": "Q2",
+      "question": "Which RISC inspections were rejected?",
+      "expected_result": {
+        "record_ids": [
+          "RISC-036",
+          "RISC-037",
+          "RISC-038"
+        ],
+        "count": 3
+      },
+      "source_ids": [
+        "RISC-036",
+        "RISC-037",
+        "RISC-038"
+      ],
+      "reason": "Eligible RISC with inspection_result=Rejected. Publication status is checked separately."
+    },
+    {
+      "question_id": "Q3",
+      "question": "Which rejected RISC has no approved reinspection by month-end?",
+      "expected_result": {
+        "record_ids": [
+          "RISC-038"
+        ],
+        "count": 1
+      },
+      "source_ids": [
+        "RISC-001",
+        "RISC-002",
+        "RISC-003",
+        "RISC-004",
+        "RISC-005",
+        "RISC-006",
+        "RISC-007",
+        "RISC-008",
+        "RISC-009",
+        "RISC-010",
+        "RISC-011",
+        "RISC-012",
+        "RISC-013",
+        "RISC-014",
+        "RISC-015",
+        "RISC-016",
+        "RISC-017",
+        "RISC-018",
+        "RISC-019",
+        "RISC-020",
+        "RISC-021",
+        "RISC-022",
+        "RISC-023",
+        "RISC-024",
+        "RISC-025",
+        "RISC-026",
+        "RISC-027",
+        "RISC-028",
+        "RISC-029",
+        "RISC-030",
+        "RISC-031",
+        "RISC-032",
+        "RISC-033",
+        "RISC-034",
+        "RISC-035",
+        "RISC-036",
+        "RISC-037",
+        "RISC-038",
+        "RISC-039",
+        "RISC-040"
+      ],
+      "reason": "Start with rejected initial requests; remove any whose ID is referenced by an eligible Approved reinspection. The evidence set is ALL eligible RISC, including the search for absent resolutions. WIP and late approvals do not resolve a rejection at the cutoff."
+    },
+    {
+      "question_id": "Q4",
+      "question": "Which closed safety findings exceeded their due dates, and by how many days?",
+      "expected_result": {
+        "findings": [
+          {
+            "record_id": "SAFE-003",
+            "due_date": "2026-10-12",
+            "closed_date": "2026-10-17",
+            "late_days": 5
+          }
+        ],
+        "count": 1
+      },
+      "source_ids": [
+        "SAFE-001",
+        "SAFE-002",
+        "SAFE-003",
+        "SAFE-004",
+        "SAFE-005",
+        "SAFE-006",
+        "SAFE-007"
+      ],
+      "reason": "Require closure on/before as_of and closed_date>due_date. Calendar-day difference; open-overdue findings are excluded from this answer. Source set includes every eligible Safety finding checked."
+    },
+    {
+      "question_id": "Q5",
+      "question": "Which safety findings remained open at month-end?",
+      "expected_result": {
+        "findings": [
+          {
+            "record_id": "SAFE-007",
+            "due_date": "2026-10-28",
+            "overdue": true,
+            "overdue_days": 3
+          }
+        ],
+        "count": 1
+      },
+      "source_ids": [
+        "SAFE-001",
+        "SAFE-002",
+        "SAFE-003",
+        "SAFE-004",
+        "SAFE-005",
+        "SAFE-006",
+        "SAFE-007"
+      ],
+      "reason": "No closure by as_of; due_date<as_of means overdue. Calendar-day differences use 2026-10-31, never the computer clock. Empty result still retains the full checked Safety evidence set."
+    },
+    {
+      "question_id": "Q6",
+      "question": "What happened on 14 October, and which work front was affected?",
+      "expected_result": {
+        "date": "2026-10-14",
+        "records": [
+          {
+            "record_id": "DIARY-014",
+            "work_front": "WF3",
+            "description": "Fictional weather event on 14 October: WF3 road widening stopped for half a day.",
+            "issues": [
+              "Fictional weather event: WF3 road widening suspended for half a day."
+            ]
+          },
+          {
+            "record_id": "RISC-014",
+            "work_front": "WF2",
+            "description": "Fictional utility diversion inspection approved.",
+            "issues": []
+          }
+        ]
+      },
+      "source_ids": [
+        "DIARY-014",
+        "RISC-014"
+      ],
+      "reason": "Retrieve all eligible records dated 2026-10-14. The diary issues contain the fictional weather/heat interruption; other same-date records are listed without inventing causal links."
+    },
+    {
+      "question_id": "Q7",
+      "question": "What work was recorded on WF1 this month?",
+      "expected_result": {
+        "work_front": "WF1",
+        "record_count": 28,
+        "records": [
+          {
+            "record_id": "DIARY-001",
+            "module": "SiteDiary",
+            "date": "2026-10-01",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-01 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-004",
+            "module": "SiteDiary",
+            "date": "2026-10-04",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-04 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-007",
+            "module": "SiteDiary",
+            "date": "2026-10-07",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-07 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-010",
+            "module": "SiteDiary",
+            "date": "2026-10-10",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-10 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-013",
+            "module": "SiteDiary",
+            "date": "2026-10-13",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-13 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-016",
+            "module": "SiteDiary",
+            "date": "2026-10-16",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-16 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-019",
+            "module": "SiteDiary",
+            "date": "2026-10-19",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-19 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-022",
+            "module": "SiteDiary",
+            "date": "2026-10-22",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-22 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-025",
+            "module": "SiteDiary",
+            "date": "2026-10-25",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-25 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-028",
+            "module": "SiteDiary",
+            "date": "2026-10-28",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-28 (fictional)."
+            ]
+          },
+          {
+            "record_id": "DIARY-031",
+            "module": "SiteDiary",
+            "date": "2026-10-31",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-31 (fictional)."
+            ]
+          },
+          {
+            "record_id": "RISC-001",
+            "module": "RISC",
+            "date": "2026-10-01",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-004",
+            "module": "RISC",
+            "date": "2026-10-04",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-007",
+            "module": "RISC",
+            "date": "2026-10-07",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-010",
+            "module": "RISC",
+            "date": "2026-10-10",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-013",
+            "module": "RISC",
+            "date": "2026-10-13",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-016",
+            "module": "RISC",
+            "date": "2026-10-16",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-019",
+            "module": "RISC",
+            "date": "2026-10-19",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-022",
+            "module": "RISC",
+            "date": "2026-10-22",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-025",
+            "module": "RISC",
+            "date": "2026-10-01",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-028",
+            "module": "RISC",
+            "date": "2026-10-04",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-031",
+            "module": "RISC",
+            "date": "2026-10-07",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-034",
+            "module": "RISC",
+            "date": "2026-10-10",
+            "description": "Fictional piling inspection approved.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-037",
+            "module": "RISC",
+            "date": "2026-10-18",
+            "description": "Fictional piling inspection rejected.",
+            "works_completed": []
+          },
+          {
+            "record_id": "RISC-040",
+            "module": "RISC",
+            "date": "2026-10-27",
+            "description": "Fictional piling inspection approved; reinspection of RISC-037.",
+            "works_completed": []
+          },
+          {
+            "record_id": "SAFE-001",
+            "module": "Safety",
+            "date": "2026-10-03",
+            "description": "Fictional missing barrier at the piling zone. Rectification recorded on 2026-10-05.",
+            "works_completed": []
+          },
+          {
+            "record_id": "SAFE-002",
+            "module": "Safety",
+            "date": "2026-10-03",
+            "description": "Fictional untidy cable routing at the piling zone. Rectification recorded on 2026-10-06.",
+            "works_completed": []
+          },
+          {
+            "record_id": "SAFE-006",
+            "module": "Safety",
+            "date": "2026-10-24",
+            "description": "Fictional storage obstruction at the piling zone. Rectification recorded on 2026-10-26.",
+            "works_completed": []
+          }
+        ]
+      },
+      "source_ids": [
+        "DIARY-001",
+        "DIARY-004",
+        "DIARY-007",
+        "DIARY-010",
+        "DIARY-013",
+        "DIARY-016",
+        "DIARY-019",
+        "DIARY-022",
+        "DIARY-025",
+        "DIARY-028",
+        "DIARY-031",
+        "RISC-001",
+        "RISC-004",
+        "RISC-007",
+        "RISC-010",
+        "RISC-013",
+        "RISC-016",
+        "RISC-019",
+        "RISC-022",
+        "RISC-025",
+        "RISC-028",
+        "RISC-031",
+        "RISC-034",
+        "RISC-037",
+        "RISC-040",
+        "SAFE-001",
+        "SAFE-002",
+        "SAFE-006"
+      ],
+      "reason": "All eligible WF1 records, grouped by module when presented. Daily works supply recorded activities; inspections and findings give context, not inferred physical quantities or percentage progress."
+    },
+    {
+      "question_id": "Q8",
+      "question": "Show Published records for WF2 between 10 October and 20 October.",
+      "expected_result": {
+        "work_front": "WF2",
+        "from": "2026-10-10",
+        "to": "2026-10-20",
+        "count": 12,
+        "record_ids": [
+          "DIARY-011",
+          "DIARY-017",
+          "DIARY-020",
+          "RISC-011",
+          "RISC-014",
+          "RISC-017",
+          "RISC-020",
+          "RISC-035",
+          "RISC-036",
+          "RISC-039",
+          "SAFE-003",
+          "SAFE-004"
+        ]
+      },
+      "source_ids": [
+        "DIARY-011",
+        "DIARY-017",
+        "DIARY-020",
+        "RISC-011",
+        "RISC-014",
+        "RISC-017",
+        "RISC-020",
+        "RISC-035",
+        "RISC-036",
+        "RISC-039",
+        "SAFE-003",
+        "SAFE-004"
+      ],
+      "reason": "Apply WF2 and inclusive date boundaries 2026-10-10..2026-10-20 to the already cutoff-filtered Published snapshot."
+    }
+  ]
+}

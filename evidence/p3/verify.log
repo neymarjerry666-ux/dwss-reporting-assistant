@@ -1,0 +1,172 @@
+
+> dwss-reporting-assistant@2.0.0 verify
+> npm test && python3 scripts/build-expected.py --check && python3 scripts/audit-counts.py && python3 scripts/verify-audit.py && python3 eval/test_scoring.py && python3 eval/run_eval.py --mode deterministic --check && npm run check:clean
+
+
+> dwss-reporting-assistant@2.0.0 test
+> node --test
+
+✔ SYN-2026-10-BASE-01 exact audit (5.924625ms)
+✔ SYN-2026-10-BASE-01 round trip Q1–Q8 (22.363125ms)
+✔ SYN-2026-10-ALTERNATE-02 exact audit (0.246208ms)
+✔ SYN-2026-10-ALTERNATE-02 round trip Q1–Q8 (1.822625ms)
+✔ overlapping exclusions (0.193333ms)
+✔ future closure stays open in BI and source stays closed (2.006792ms)
+✔ UTC approval rolls forward locally (5.022167ms)
+✔ cutoff inclusive (5.420542ms)
+✔ empty denominators (0.378542ms)
+✔ BOM, CRLF, embedded LF, quotes, trailing empty cell (0.58625ms)
+✔ syntax "ab\"cd" (0.514667ms)
+✔ syntax "\"unclosed" (0.080209ms)
+✔ syntax "\"x\"y" (0.059666ms)
+✔ syntax "a\rb" (0.080166ms)
+✔ duplicate header (0.618833ms)
+✔ row width (2.53025ms)
+✔ multiple errors after multiline row (0.337042ms)
+✔ DATE (0.180541ms)
+✔ REVISION (0.098125ms)
+✔ INSPECTION_RESULT (0.06ms)
+✔ REINSPECTION_TARGET (0.050042ms)
+✔ CLOSURE_ORDER (0.050834ms)
+✔ CLOSURE_STATE (0.042792ms)
+✔ MODULE_FIELD (0.048584ms)
+✔ FRONT_NAME (0.044ms)
+✔ WIP parent (0.084833ms)
+✔ byte limit counts UTF-8 (3.639041ms)
+✔ 10,000 logical records plus header (5.137ms)
+✔ four BOM files (2.500833ms)
+✔ escape = (1.774209ms)
+✔ escape + (0.2405ms)
+✔ escape @ (1.002417ms)
+✔ escape - (0.159834ms)
+✔ escape  	= (0.154583ms)
+✔ fixed seed reproduces baseline bytes and a changed seed changes content (3.813375ms)
+✔ alternate dataset reproduces its checked fixture (0.221916ms)
+✔ both datasets pass the same generic schema (5.163041ms)
+✔ baseline counts are 81 total, 78 Published and 3 WIP (2.636708ms)
+✔ RISC distinguishes inspection events, first requests and approved reinspections (0.989375ms)
+✔ daily diaries cover each October day once and the fictional event is on WF3 (1.101625ms)
+✔ seven findings belong to five consistent inspections with the stipulated closure story (0.99525ms)
+✔ WIP sentinels remain visible in raw fixture and absent from formal snapshot (1.00225ms)
+✔ snapshot IDs exactly match independent Python oracle for both datasets (3.52875ms)
+✔ alternate excludes WIP, post-cutoff approvals and future business dates (2.704792ms)
+✔ generic schema permits other valid counts including no records (0.217167ms)
+✔ independent oracle has all eight questions, full resolvable source sets and no WIP (2.182209ms)
+✔ second fixture changes quantities, affected front and closure state (0.089417ms)
+✔ real dates and timezone-aware timestamps reject calendar normalization and missing zones (0.062208ms)
+✔ duplicate IDs rejected (0.433875ms)
+✔ unknown module rejected (0.358333ms)
+✔ missing common field rejected (0.359167ms)
+✔ incompatible schema rejected (0.510167ms)
+✔ non-synthetic dataset rejected (0.345916ms)
+✔ invalid business date rejected (0.343ms)
+✔ approval without timezone rejected (0.3435ms)
+✔ approval earlier than event rejected (0.362542ms)
+✔ WIP approval metadata rejected (0.351375ms)
+✔ missing reinspection target rejected (1.602084ms)
+✔ reinspection of successful initial inspection rejected (0.363875ms)
+✔ reinspection before initial event rejected (0.350833ms)
+✔ reinspection work-front mismatch rejected (0.346917ms)
+✔ reinspection approval before parent approval rejected (0.3495ms)
+✔ closure earlier than finding rejected (0.344667ms)
+✔ due date earlier than finding rejected (4.047834ms)
+✔ open business status with closure rejected (0.981209ms)
+✔ shared inspection with different date rejected (3.14125ms)
+✔ unknown work front rejected (0.452375ms)
+✔ invalid diary array rejected (0.365875ms)
+✔ cutoff date mismatch rejected (0.345167ms)
+✔ invalid input cannot enter published snapshot (0.758666ms)
+✔ preview fixture and examples match the benchmark inputs (1.129375ms)
+✔ WIP reinspection (39.023209ms)
+✔ Approval after cutoff (20.590042ms)
+✔ Incomplete statistical evidence (15.933042ms)
+✔ Incorrect days late (24.621417ms)
+✔ Diff isolates a changed quantity (2.762ms)
+✔ Diff preserves internal common words (0.226584ms)
+✔ Both sides reconstruct exactly, including empty, repeated and long text (3.315ms)
+✔ Archived locks retain their digests and new revisions use current markers (236.397083ms)
+✔ Rehashing a legacy snapshot does not bypass review binding (151.559625ms)
+✔ Public gate rejects prohibited spellings (0.254125ms)
+✔ Word gate inspects metadata and split text runs (140.09375ms)
+✔ last eligible millisecond resolves the rejection; one millisecond later does not (6.150042ms)
+✔ failed reinspection counts as an event/rejection but cannot resolve the initial request (1.06825ms)
+✔ month boundaries include both business endpoints and exclude previous month and future rows (1.544625ms)
+✔ next-month closure stays open at as_of; due today is not overdue and future closure text stays raw only (2.042541ms)
+✔ out-of-scope filters, malformed fronts and mismatched years cannot fall back to whole-month answers (0.521333ms)
+✔ no data gives explicit scope and no 0/0 rate (0.16925ms)
+✔ template statistics are stable when the same input records are reordered (5.980792ms)
+✔ promoting a fact without a metric never satisfies a statistic (3.670209ms)
+✔ restoring cannot retain a stale verification after changing text (34.648292ms)
+✔ restoring cannot retain a stale verification after changing source (13.164584ms)
+✔ restoring cannot retain a stale verification after changing underlying record with same ID (17.06ms)
+✔ restoring cannot retain a stale verification after changing reporting cutoff (3.5265ms)
+✔ restoring cannot retain a stale verification after changing version ID (14.233ms)
+✔ confirm guard also catches changed wording after the final review without going through import (15.111667ms)
+✔ legacy draft resets once, whereas an actual legacy confirmation keeps its original fingerprint (145.394167ms)
+✔ file chooser cancellation is distinct from JSON null, malformed JSON and an over-limit file (0.402542ms)
+✔ restorable backup capacity exceeds the dataset cap; oversize sessions fail before live state replacement (110.391417ms)
+✔ a saved blocked draft can be restored and repaired, but cannot be promoted by relabeling (21.628792ms)
+✔ baseline Q1: actual runtime answer and full evidence match independent oracle (5.32575ms)
+✔ baseline Q2: actual runtime answer and full evidence match independent oracle (1.052958ms)
+✔ baseline Q3: actual runtime answer and full evidence match independent oracle (1.207375ms)
+✔ baseline Q4: actual runtime answer and full evidence match independent oracle (1.892041ms)
+✔ baseline Q5: actual runtime answer and full evidence match independent oracle (1.112ms)
+✔ baseline Q6: actual runtime answer and full evidence match independent oracle (1.483792ms)
+✔ baseline Q7: actual runtime answer and full evidence match independent oracle (0.747708ms)
+✔ baseline Q8: actual runtime answer and full evidence match independent oracle (0.807208ms)
+✔ alternate Q1: actual runtime answer and full evidence match independent oracle (0.212917ms)
+✔ alternate Q2: actual runtime answer and full evidence match independent oracle (0.226667ms)
+✔ alternate Q3: actual runtime answer and full evidence match independent oracle (0.200083ms)
+✔ alternate Q4: actual runtime answer and full evidence match independent oracle (0.19125ms)
+✔ alternate Q5: actual runtime answer and full evidence match independent oracle (0.179375ms)
+✔ alternate Q6: actual runtime answer and full evidence match independent oracle (0.180708ms)
+✔ alternate Q7: actual runtime answer and full evidence match independent oracle (0.18075ms)
+✔ alternate Q8: actual runtime answer and full evidence match independent oracle (0.182375ms)
+✔ supported wording parses changed dates and work fronts (1.2435ms)
+✔ unsupported wording and invalid dates disclose limits (0.5645ms)
+✔ keyword search and all query evidence exclude WIP and late approvals (0.506667ms)
+✔ report changes with data and each generated claim has a valid complete evidence set (49.596834ms)
+✔ unreviewed and empty reports cannot confirm or export (54.173ms)
+✔ edit retains original text/evidence and clears earlier verification (51.055208ms)
+✔ missing, WIP, future and post-cutoff evidence blocks review and confirmation (11.100292ms)
+✔ statistics cannot silently drop part of their calculation evidence (4.627625ms)
+✔ unsupported fact can be explicitly reclassified as a recommendation (5.394125ms)
+✔ confirmed version is read-only, export uses the fixed snapshot and fingerprint recomputes (114.729417ms)
+✔ regeneration, new data, month change and revision do not inherit verification (58.502584ms)
+✔ session JSON round-trip restores reviewed state and confirmed snapshot (95.3955ms)
+✔ tampered confirmation, malformed claims and stale imported review events are rejected (89.839792ms)
+✔ canonical hash ignores object/record ordering but preserves meaningful array order (43.571541ms)
+✔ removed claim is retained in the event history and all-removed report blocks confirmation (3.496292ms)
+ℹ tests 131
+ℹ suites 0
+ℹ pass 131
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 784.088625
+{"file": "data/expected-demo.json", "inventory": {"total": 81, "published": 78, "wip": 3, "eligible": 78, "eligible_modules": {"RISC": 40, "SiteDiary": 31, "Safety": 7}, "safety_inspections": 5}, "Q1": {"inspection_records": 40, "initial_requests": 38, "initial_approved": 35, "all_approved": 37}, "Q4": {"findings": [{"record_id": "SAFE-003", "due_date": "2026-10-12", "closed_date": "2026-10-17", "late_days": 5}], "count": 1}, "Q5": {"findings": [{"record_id": "SAFE-007", "due_date": "2026-10-28", "overdue": true, "overdue_days": 3}], "count": 1}, "Q6_source_ids": ["DIARY-014", "RISC-014"], "Q7_records": 28, "Q8_records": 12}
+{"file": "data/expected-alternate.json", "inventory": {"total": 16, "published": 14, "wip": 2, "eligible": 12, "eligible_modules": {"RISC": 5, "SiteDiary": 4, "Safety": 3}, "safety_inspections": 2}, "Q1": {"inspection_records": 5, "initial_requests": 4, "initial_approved": 2, "all_approved": 3}, "Q4": {"findings": [{"record_id": "ALT-SAFE-001", "due_date": "2026-10-12", "closed_date": "2026-10-15", "late_days": 3}, {"record_id": "ALT-SAFE-002", "due_date": "2026-10-25", "closed_date": "2026-10-30", "late_days": 5}], "count": 2}, "Q5": {"findings": [], "count": 0}, "Q6_source_ids": ["ALT-DIARY-002"], "Q7_records": 4, "Q8_records": 6}
+{"input": "dist/data/demo.json", "eligible_risc_initial_firstPass_eventPass_unresolved_findings_inspections_late_openOverdue": [78, 40, 38, 35, 37, "RISC-038", 7, 5, "SAFE-003/5", "SAFE-007/3"]}
+{"input": "tests/fixtures/alternate.json", "eligible_risc_initial_firstPass_eventPass_unresolved_findings_inspections_late_openOverdue": [12, 5, 4, 2, 3, "ALT-RISC-004", 3, 2, "ALT-SAFE-001/3,ALT-SAFE-002/5", null]}
+demo {"total": 81, "eligible": 78, "excluded": 3, "eligible_rate_pct": 96.29629629629629, "approved": 78, "avg_approval_lag_days": 0.23076923076923078, "severity": {"High": 0, "Medium": 3, "Info": 0}, "modules": {"RISC": {"total": 42, "eligible": 40, "excluded": 2, "eligible_rate_pct": 95.23809523809524, "approved": 40, "avg_approval_lag_days": 0.0}, "SiteDiary": {"total": 32, "eligible": 31, "excluded": 1, "eligible_rate_pct": 96.875, "approved": 31, "avg_approval_lag_days": 0.0}, "Safety": {"total": 7, "eligible": 7, "excluded": 0, "eligible_rate_pct": 100.0, "approved": 7, "avg_approval_lag_days": 2.5714285714285716}}} {'WIP_UNPUBLISHED': 3} zero discrepancies
+alternate {"total": 16, "eligible": 12, "excluded": 4, "eligible_rate_pct": 75.0, "approved": 14, "avg_approval_lag_days": 3.2142857142857144, "severity": {"High": 2, "Medium": 3, "Info": 0}, "modules": {"RISC": {"total": 8, "eligible": 5, "excluded": 3, "eligible_rate_pct": 62.5, "approved": 7, "avg_approval_lag_days": 1.4285714285714286}, "SiteDiary": {"total": 5, "eligible": 4, "excluded": 1, "eligible_rate_pct": 80.0, "approved": 4, "avg_approval_lag_days": 0.0}, "Safety": {"total": 3, "eligible": 3, "excluded": 0, "eligible_rate_pct": 100.0, "approved": 3, "avg_approval_lag_days": 11.666666666666666}}} {'WIP_UNPUBLISHED': 2, 'POST_CUTOFF_APPROVAL': 2, 'OUT_OF_PERIOD_DATE': 1} zero discrepancies
+future closure {"total": 81, "eligible": 78, "excluded": 3, "eligible_rate_pct": 96.29629629629629, "approved": 78, "avg_approval_lag_days": 0.23076923076923078, "severity": {"High": 0, "Medium": 3, "Info": 1}, "modules": {"RISC": {"total": 42, "eligible": 40, "excluded": 2, "eligible_rate_pct": 95.23809523809524, "approved": 40, "avg_approval_lag_days": 0.0}, "SiteDiary": {"total": 32, "eligible": 31, "excluded": 1, "eligible_rate_pct": 96.875, "approved": 31, "avg_approval_lag_days": 0.0}, "Safety": {"total": 7, "eligible": 7, "excluded": 0, "eligible_rate_pct": 100.0, "approved": 7, "avg_approval_lag_days": 2.5714285714285716}}} {'POST_ASOF_CLOSURE': 1, 'WIP_UNPUBLISHED': 3} zero discrepancies
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+DWSS {'All checks': '26/26 (100.0%)', 'Numeric Accuracy': '15/15 (100.0%)', 'Citation Precision / Recall': '154/154 (100.0%) / 154/154 (100.0%)', 'WIP / Post-Cutoff Zero-Leakage Rate': '26/26 (100.0%)', 'Out-of-Scope Abstention Rate': '4/4 (100.0%)', 'Verification Gate Catch Rate': '4/4 (100.0%)'}
+
+> dwss-reporting-assistant@2.0.0 check:clean
+> node scripts/check-public-clean.mjs
+
+Word XML clean: evidence/p1/demo.docx
+(node:6442) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Word XML clean: evidence/p1/session.json / V-86e0a248-4669-4f53-9a91-e2a7a49158c0
+Word XML clean: tests/fixtures/C-0.1-review-session.json / V-7d65b9ff-3971-435e-a78b-152969113916
+Word XML clean: tests/fixtures/D-1.0-session.json / V-7d65b9ff-3971-435e-a78b-152969113916
+Word XML clean: tests/fixtures/D-1.0-session.json / V-16cf7aff-9ef5-4eda-b067-f7d193115432
+Public scan passed: 33 files plus regenerated Word exports.

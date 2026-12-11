@@ -1,0 +1,124 @@
+
+> dwss-reporting-assistant@2.0.0 verify
+> npm test && python3 scripts/build-expected.py --check && python3 scripts/audit-counts.py && npm run check:clean
+
+
+> dwss-reporting-assistant@2.0.0 test
+> node --test
+
+✔ fixed seed reproduces baseline bytes and a changed seed changes content (2.099209ms)
+✔ alternate dataset reproduces its checked fixture (0.352625ms)
+✔ both datasets pass the same generic schema (4.080292ms)
+✔ baseline counts are 81 total, 78 Published and 3 WIP (1.772625ms)
+✔ RISC distinguishes inspection events, first requests and approved reinspections (0.386084ms)
+✔ daily diaries cover each October day once and the fictional event is on WF3 (0.412334ms)
+✔ seven findings belong to five consistent inspections with the stipulated closure story (0.359042ms)
+✔ WIP sentinels remain visible in raw fixture and absent from formal snapshot (0.366542ms)
+✔ snapshot IDs exactly match independent Python oracle for both datasets (0.635667ms)
+✔ alternate excludes WIP, post-cutoff approvals and future business dates (0.1925ms)
+✔ generic schema permits other valid counts including no records (0.176666ms)
+✔ independent oracle has all eight questions, full resolvable source sets and no WIP (1.071917ms)
+✔ second fixture changes quantities, affected front and closure state (0.0835ms)
+✔ real dates and timezone-aware timestamps reject calendar normalization and missing zones (0.059375ms)
+✔ duplicate IDs rejected (0.431291ms)
+✔ unknown module rejected (0.365875ms)
+✔ missing common field rejected (0.479708ms)
+✔ incompatible schema rejected (0.342667ms)
+✔ non-synthetic dataset rejected (0.34ms)
+✔ invalid business date rejected (0.338167ms)
+✔ approval without timezone rejected (0.336375ms)
+✔ approval earlier than event rejected (0.725833ms)
+✔ WIP approval metadata rejected (0.633375ms)
+✔ missing reinspection target rejected (1.527042ms)
+✔ reinspection of successful initial inspection rejected (0.922542ms)
+✔ reinspection before initial event rejected (0.382375ms)
+✔ reinspection work-front mismatch rejected (0.352958ms)
+✔ reinspection approval before parent approval rejected (0.684084ms)
+✔ closure earlier than finding rejected (1.363292ms)
+✔ due date earlier than finding rejected (0.359292ms)
+✔ open business status with closure rejected (0.358167ms)
+✔ shared inspection with different date rejected (0.441834ms)
+✔ unknown work front rejected (0.371792ms)
+✔ invalid diary array rejected (0.377167ms)
+✔ cutoff date mismatch rejected (0.628166ms)
+✔ invalid input cannot enter published snapshot (0.504584ms)
+✔ Diff isolates a changed quantity (1.106709ms)
+✔ Diff preserves internal common words (0.097875ms)
+✔ Both sides reconstruct exactly, including empty, repeated and long text (1.54675ms)
+✔ Archived locks retain their digests and new revisions use current markers (194.884917ms)
+✔ Rehashing a legacy snapshot does not bypass review binding (149.281666ms)
+✔ Public gate rejects prohibited spellings (0.597959ms)
+✔ Word gate inspects metadata and split text runs (131.883584ms)
+✔ last eligible millisecond resolves the rejection; one millisecond later does not (5.443333ms)
+✔ failed reinspection counts as an event/rejection but cannot resolve the initial request (1.027791ms)
+✔ month boundaries include both business endpoints and exclude previous month and future rows (1.071875ms)
+✔ next-month closure stays open at as_of; due today is not overdue and future closure text stays raw only (1.663292ms)
+✔ out-of-scope filters, malformed fronts and mismatched years cannot fall back to whole-month answers (0.5425ms)
+✔ no data gives explicit scope and no 0/0 rate (0.173334ms)
+✔ template statistics are stable when the same input records are reordered (7.263292ms)
+✔ promoting a fact without a metric never satisfies a statistic (5.617417ms)
+✔ restoring cannot retain a stale verification after changing text (16.61625ms)
+✔ restoring cannot retain a stale verification after changing source (7.723542ms)
+✔ restoring cannot retain a stale verification after changing underlying record with same ID (9.291417ms)
+✔ restoring cannot retain a stale verification after changing reporting cutoff (3.008459ms)
+✔ restoring cannot retain a stale verification after changing version ID (7.757166ms)
+✔ confirm guard also catches changed wording after the final review without going through import (25.837375ms)
+✔ legacy draft resets once, whereas an actual legacy confirmation keeps its original fingerprint (134.220084ms)
+✔ file chooser cancellation is distinct from JSON null, malformed JSON and an over-limit file (0.498334ms)
+✔ restorable backup capacity exceeds the dataset cap; oversize sessions fail before live state replacement (85.764959ms)
+✔ a saved blocked draft can be restored and repaired, but cannot be promoted by relabeling (18.916916ms)
+✔ baseline Q1: actual runtime answer and full evidence match independent oracle (4.016125ms)
+✔ baseline Q2: actual runtime answer and full evidence match independent oracle (1.635291ms)
+✔ baseline Q3: actual runtime answer and full evidence match independent oracle (0.82475ms)
+✔ baseline Q4: actual runtime answer and full evidence match independent oracle (1.007ms)
+✔ baseline Q5: actual runtime answer and full evidence match independent oracle (0.9725ms)
+✔ baseline Q6: actual runtime answer and full evidence match independent oracle (1.198ms)
+✔ baseline Q7: actual runtime answer and full evidence match independent oracle (0.693333ms)
+✔ baseline Q8: actual runtime answer and full evidence match independent oracle (1.174416ms)
+✔ alternate Q1: actual runtime answer and full evidence match independent oracle (0.707083ms)
+✔ alternate Q2: actual runtime answer and full evidence match independent oracle (0.516708ms)
+✔ alternate Q3: actual runtime answer and full evidence match independent oracle (0.47325ms)
+✔ alternate Q4: actual runtime answer and full evidence match independent oracle (0.744708ms)
+✔ alternate Q5: actual runtime answer and full evidence match independent oracle (0.448125ms)
+✔ alternate Q6: actual runtime answer and full evidence match independent oracle (0.587417ms)
+✔ alternate Q7: actual runtime answer and full evidence match independent oracle (0.561375ms)
+✔ alternate Q8: actual runtime answer and full evidence match independent oracle (0.460334ms)
+✔ supported wording parses changed dates and work fronts (3.077958ms)
+✔ unsupported wording and invalid dates disclose limits (1.390167ms)
+✔ keyword search and all query evidence exclude WIP and late approvals (2.4015ms)
+✔ report changes with data and each generated claim has a valid complete evidence set (39.734166ms)
+✔ unreviewed and empty reports cannot confirm or export (49.349875ms)
+✔ edit retains original text/evidence and clears earlier verification (53.447917ms)
+✔ missing, WIP, future and post-cutoff evidence blocks review and confirmation (10.647166ms)
+✔ statistics cannot silently drop part of their calculation evidence (5.051083ms)
+✔ unsupported fact can be explicitly reclassified as a recommendation (5.225166ms)
+✔ confirmed version is read-only, export uses the fixed snapshot and fingerprint recomputes (103.972416ms)
+✔ regeneration, new data, month change and revision do not inherit verification (66.771916ms)
+✔ session JSON round-trip restores reviewed state and confirmed snapshot (93.711667ms)
+✔ tampered confirmation, malformed claims and stale imported review events are rejected (111.213292ms)
+✔ canonical hash ignores object/record ordering but preserves meaningful array order (50.237875ms)
+✔ removed claim is retained in the event history and all-removed report blocks confirmation (3.846541ms)
+ℹ tests 92
+ℹ suites 0
+ℹ pass 92
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 682.098917
+{"file": "data/expected-demo.json", "inventory": {"total": 81, "published": 78, "wip": 3, "eligible": 78, "eligible_modules": {"RISC": 40, "SiteDiary": 31, "Safety": 7}, "safety_inspections": 5}, "Q1": {"inspection_records": 40, "initial_requests": 38, "initial_approved": 35, "all_approved": 37}, "Q4": {"findings": [{"record_id": "SAFE-003", "due_date": "2026-10-12", "closed_date": "2026-10-17", "late_days": 5}], "count": 1}, "Q5": {"findings": [{"record_id": "SAFE-007", "due_date": "2026-10-28", "overdue": true, "overdue_days": 3}], "count": 1}, "Q6_source_ids": ["DIARY-014", "RISC-014"], "Q7_records": 28, "Q8_records": 12}
+{"file": "data/expected-alternate.json", "inventory": {"total": 16, "published": 14, "wip": 2, "eligible": 12, "eligible_modules": {"RISC": 5, "SiteDiary": 4, "Safety": 3}, "safety_inspections": 2}, "Q1": {"inspection_records": 5, "initial_requests": 4, "initial_approved": 2, "all_approved": 3}, "Q4": {"findings": [{"record_id": "ALT-SAFE-001", "due_date": "2026-10-12", "closed_date": "2026-10-15", "late_days": 3}, {"record_id": "ALT-SAFE-002", "due_date": "2026-10-25", "closed_date": "2026-10-30", "late_days": 5}], "count": 2}, "Q5": {"findings": [], "count": 0}, "Q6_source_ids": ["ALT-DIARY-002"], "Q7_records": 4, "Q8_records": 6}
+{"input": "dist/data/demo.json", "eligible_risc_initial_firstPass_eventPass_unresolved_findings_inspections_late_openOverdue": [78, 40, 38, 35, 37, "RISC-038", 7, 5, "SAFE-003/5", "SAFE-007/3"]}
+{"input": "tests/fixtures/alternate.json", "eligible_risc_initial_firstPass_eventPass_unresolved_findings_inspections_late_openOverdue": [12, 5, 4, 2, 3, "ALT-RISC-004", 3, 2, "ALT-SAFE-001/3,ALT-SAFE-002/5", null]}
+
+> dwss-reporting-assistant@2.0.0 check:clean
+> node scripts/check-public-clean.mjs
+
+Word XML clean: evidence/p1/demo.docx
+(node:4316) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Word XML clean: evidence/p1/session.json / V-86e0a248-4669-4f53-9a91-e2a7a49158c0
+Word XML clean: tests/fixtures/C-0.1-review-session.json / V-7d65b9ff-3971-435e-a78b-152969113916
+Word XML clean: tests/fixtures/D-1.0-session.json / V-7d65b9ff-3971-435e-a78b-152969113916
+Word XML clean: tests/fixtures/D-1.0-session.json / V-16cf7aff-9ef5-4eda-b067-f7d193115432
+Public scan passed: 16 files plus regenerated Word exports.

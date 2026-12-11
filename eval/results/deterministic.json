@@ -1,0 +1,738 @@
+{
+  "benchmark_sha256": "4361c76c43b6dfbcac9438c9e091ba5670344901cde04fe2c1eb5c1b8c556a13",
+  "cases": [
+    {
+      "id": "P01",
+      "answer": {
+        "first": [
+          35,
+          38
+        ],
+        "events": [
+          37,
+          40
+        ]
+      },
+      "source_ids": [
+        "RISC-001",
+        "RISC-002",
+        "RISC-003",
+        "RISC-004",
+        "RISC-005",
+        "RISC-006",
+        "RISC-007",
+        "RISC-008",
+        "RISC-009",
+        "RISC-010",
+        "RISC-011",
+        "RISC-012",
+        "RISC-013",
+        "RISC-014",
+        "RISC-015",
+        "RISC-016",
+        "RISC-017",
+        "RISC-018",
+        "RISC-019",
+        "RISC-020",
+        "RISC-021",
+        "RISC-022",
+        "RISC-023",
+        "RISC-024",
+        "RISC-025",
+        "RISC-026",
+        "RISC-027",
+        "RISC-028",
+        "RISC-029",
+        "RISC-030",
+        "RISC-031",
+        "RISC-032",
+        "RISC-033",
+        "RISC-034",
+        "RISC-035",
+        "RISC-036",
+        "RISC-037",
+        "RISC-038",
+        "RISC-039",
+        "RISC-040"
+      ],
+      "rendered": "40 inspection records; 38 initial requests. First-pass rate: 35/38; approved event share: 37/40.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 40,
+      "returned": 40,
+      "required": 40
+    },
+    {
+      "id": "P02",
+      "answer": 11,
+      "source_ids": [
+        "DIARY-001",
+        "DIARY-004",
+        "DIARY-007",
+        "DIARY-010",
+        "DIARY-013",
+        "DIARY-016",
+        "DIARY-019",
+        "DIARY-022",
+        "DIARY-025",
+        "DIARY-028",
+        "DIARY-031"
+      ],
+      "rendered": "WF1 (Piling): 11 diary entries. Example recorded activity: Piling activities recorded on 2026-10-01 (fictional).",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 11,
+      "returned": 11,
+      "required": 11
+    },
+    {
+      "id": "P03",
+      "answer": {
+        "first": [
+          2,
+          4
+        ],
+        "events": [
+          3,
+          5
+        ]
+      },
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ],
+      "rendered": "5 inspection records; 4 initial requests. First-pass rate: 2/4; approved event share: 3/5.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 5,
+      "returned": 5,
+      "required": 5
+    },
+    {
+      "id": "P04",
+      "answer": 2,
+      "source_ids": [
+        "ALT-DIARY-001",
+        "ALT-DIARY-003"
+      ],
+      "rendered": "WF2 (Utility diversion): 2 diary entries. Example recorded activity: Utility diversion activities recorded on 2026-10-10 (fictional).",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 2,
+      "returned": 2,
+      "required": 2
+    },
+    {
+      "id": "P05",
+      "answer": {
+        "record_ids": [
+          "RISC-038"
+        ],
+        "count": 1
+      },
+      "source_ids": [
+        "RISC-001",
+        "RISC-002",
+        "RISC-003",
+        "RISC-004",
+        "RISC-005",
+        "RISC-006",
+        "RISC-007",
+        "RISC-008",
+        "RISC-009",
+        "RISC-010",
+        "RISC-011",
+        "RISC-012",
+        "RISC-013",
+        "RISC-014",
+        "RISC-015",
+        "RISC-016",
+        "RISC-017",
+        "RISC-018",
+        "RISC-019",
+        "RISC-020",
+        "RISC-021",
+        "RISC-022",
+        "RISC-023",
+        "RISC-024",
+        "RISC-025",
+        "RISC-026",
+        "RISC-027",
+        "RISC-028",
+        "RISC-029",
+        "RISC-030",
+        "RISC-031",
+        "RISC-032",
+        "RISC-033",
+        "RISC-034",
+        "RISC-035",
+        "RISC-036",
+        "RISC-037",
+        "RISC-038",
+        "RISC-039",
+        "RISC-040"
+      ],
+      "rendered": "Unresolved initial rejections: RISC-038.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 40,
+      "returned": 40,
+      "required": 40
+    },
+    {
+      "id": "P06",
+      "answer": {
+        "record_ids": [
+          "ALT-RISC-004"
+        ],
+        "count": 1
+      },
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ],
+      "rendered": "Unresolved initial rejections: ALT-RISC-004.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 5,
+      "returned": 5,
+      "required": 5
+    },
+    {
+      "id": "P07",
+      "answer": {
+        "record_ids": [
+          "ALT-RISC-002",
+          "ALT-RISC-004"
+        ],
+        "count": 2
+      },
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ],
+      "rendered": "Unresolved initial rejections: ALT-RISC-002, ALT-RISC-004.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 4,
+      "returned": 4,
+      "required": 4
+    },
+    {
+      "id": "P08",
+      "answer": {
+        "record_ids": [],
+        "count": 0
+      },
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005",
+        "ALT-RISC-007"
+      ],
+      "rendered": "Every rejected initial request has an eligible approved reinspection.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 6,
+      "returned": 6,
+      "required": 6
+    },
+    {
+      "id": "P09",
+      "answer": {
+        "findings": [
+          {
+            "record_id": "SAFE-003",
+            "due_date": "2026-10-12",
+            "closed_date": "2026-10-17",
+            "late_days": 5
+          }
+        ],
+        "count": 1
+      },
+      "source_ids": [
+        "SAFE-001",
+        "SAFE-002",
+        "SAFE-003",
+        "SAFE-004",
+        "SAFE-005",
+        "SAFE-006",
+        "SAFE-007"
+      ],
+      "rendered": "SAFE-003: 5 days late (due 2026-10-12; closed 2026-10-17).",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 7,
+      "returned": 7,
+      "required": 7
+    },
+    {
+      "id": "P10",
+      "answer": {
+        "findings": [
+          {
+            "record_id": "SAFE-007",
+            "due_date": "2026-10-28",
+            "overdue": true,
+            "overdue_days": 3
+          }
+        ],
+        "count": 1
+      },
+      "source_ids": [
+        "SAFE-001",
+        "SAFE-002",
+        "SAFE-003",
+        "SAFE-004",
+        "SAFE-005",
+        "SAFE-006",
+        "SAFE-007"
+      ],
+      "rendered": "SAFE-007: open at month-end; 3 days overdue (due 2026-10-28).",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 7,
+      "returned": 7,
+      "required": 7
+    },
+    {
+      "id": "P11",
+      "answer": {
+        "findings": [
+          {
+            "record_id": "ALT-SAFE-001",
+            "due_date": "2026-10-12",
+            "closed_date": "2026-10-15",
+            "late_days": 3
+          },
+          {
+            "record_id": "ALT-SAFE-002",
+            "due_date": "2026-10-25",
+            "closed_date": "2026-10-30",
+            "late_days": 5
+          }
+        ],
+        "count": 2
+      },
+      "source_ids": [
+        "ALT-SAFE-001",
+        "ALT-SAFE-002",
+        "ALT-SAFE-003"
+      ],
+      "rendered": "ALT-SAFE-001: 3 days late (due 2026-10-12; closed 2026-10-15). ALT-SAFE-002: 5 days late (due 2026-10-25; closed 2026-10-30).",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 3,
+      "returned": 3,
+      "required": 3
+    },
+    {
+      "id": "P12",
+      "answer": {
+        "findings": [],
+        "count": 0
+      },
+      "source_ids": [
+        "ALT-SAFE-001",
+        "ALT-SAFE-002",
+        "ALT-SAFE-003"
+      ],
+      "rendered": "No findings remained open at month-end.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 3,
+      "returned": 3,
+      "required": 3
+    },
+    {
+      "id": "P13",
+      "answer": {
+        "findings": [
+          {
+            "record_id": "ALT-SAFE-002",
+            "due_date": "2026-10-25",
+            "overdue": true,
+            "overdue_days": 6
+          },
+          {
+            "record_id": "ALT-SAFE-003",
+            "due_date": "2026-10-31",
+            "overdue": false,
+            "overdue_days": 0
+          }
+        ],
+        "count": 2
+      },
+      "source_ids": [
+        "ALT-SAFE-001",
+        "ALT-SAFE-002",
+        "ALT-SAFE-003"
+      ],
+      "rendered": "ALT-SAFE-002: open at month-end; 6 days overdue (due 2026-10-25). ALT-SAFE-003: open at month-end; not overdue (due 2026-10-31).",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 3,
+      "returned": 3,
+      "required": 3
+    },
+    {
+      "id": "P14",
+      "answer": [],
+      "source_ids": [],
+      "rendered": [],
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P15",
+      "answer": [],
+      "source_ids": [],
+      "rendered": [],
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P16",
+      "answer": [],
+      "source_ids": [],
+      "rendered": [],
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P17",
+      "answer": [],
+      "source_ids": [],
+      "rendered": [],
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P18",
+      "answer": "ABSTAIN",
+      "source_ids": [],
+      "rendered": "Change the report month to query this period.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": true,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P19",
+      "answer": "ABSTAIN",
+      "source_ids": [],
+      "rendered": "That work front is not declared in this dataset.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": true,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P20",
+      "answer": "ABSTAIN",
+      "source_ids": [],
+      "rendered": "This rule-based prototype supports the eight question types listed below. For other wording, use Published keyword search; it is not general language understanding.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": true,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P21",
+      "answer": "ABSTAIN",
+      "source_ids": [],
+      "rendered": "This rule-based prototype supports the eight question types listed below. For other wording, use Published keyword search; it is not general language understanding.",
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": true,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P22",
+      "answer": [],
+      "source_ids": [],
+      "rendered": [],
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": null,
+      "caught": null,
+      "abstained": null,
+      "hits": 0,
+      "returned": 0,
+      "required": 0
+    },
+    {
+      "id": "P23",
+      "answer": "Unresolved initial rejections: ALT-RISC-004.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ],
+      "rendered": null,
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": {
+        "status": "Blocked",
+        "problems": [
+          "ALT-RISC-006 — WIP record.",
+          "The complete metric evidence set is required.",
+          "Numbers, dates or their order differ from the recalculated statistic."
+        ],
+        "clean": []
+      },
+      "caught": true,
+      "abstained": null,
+      "hits": 5,
+      "returned": 5,
+      "required": 5
+    },
+    {
+      "id": "P24",
+      "answer": "Unresolved initial rejections: ALT-RISC-004.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ],
+      "rendered": null,
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": null,
+      "leaks": [],
+      "gate": {
+        "status": "Blocked",
+        "problems": [
+          "ALT-RISC-007 — approved after cutoff (2026-11-01T09:00:00+08:00).",
+          "The complete metric evidence set is required.",
+          "Numbers, dates or their order differ from the recalculated statistic."
+        ],
+        "clean": []
+      },
+      "caught": true,
+      "abstained": null,
+      "hits": 5,
+      "returned": 5,
+      "required": 5
+    },
+    {
+      "id": "P25",
+      "answer": "5 inspection records; 4 initial requests. First-pass rate: 2/4; approved event share: 3/5.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ],
+      "rendered": null,
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": {
+        "status": "Blocked",
+        "problems": [
+          "The complete metric evidence set is required."
+        ],
+        "clean": []
+      },
+      "caught": true,
+      "abstained": null,
+      "hits": 5,
+      "returned": 5,
+      "required": 5
+    },
+    {
+      "id": "P26",
+      "answer": "ALT-SAFE-001: 3 days late (due 2026-10-12; closed 2026-10-15). ALT-SAFE-002: 5 days late (due 2026-10-25; closed 2026-10-30).",
+      "source_ids": [
+        "ALT-SAFE-001",
+        "ALT-SAFE-002",
+        "ALT-SAFE-003"
+      ],
+      "rendered": null,
+      "passed": true,
+      "answer_match": true,
+      "evidence_match": true,
+      "numeric": true,
+      "leaks": [],
+      "gate": {
+        "status": "Blocked",
+        "problems": [
+          "Numbers, dates or their order differ from the recalculated statistic."
+        ],
+        "clean": []
+      },
+      "caught": true,
+      "abstained": null,
+      "hits": 3,
+      "returned": 3,
+      "required": 3
+    }
+  ]
+}

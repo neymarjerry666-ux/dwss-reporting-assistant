@@ -1,0 +1,265 @@
+{
+  "dataset_id": "SYN-2026-10-ALTERNATE-02",
+  "as_of": "2026-10-31",
+  "snapshot_cutoff": "2026-10-31T23:59:59.999+08:00",
+  "oracle_method": "Independent Python stdlib reference implementation; no imports from application or generator",
+  "human_review": "Pending; machine checks are not human sign-off",
+  "eligible_source_ids": [
+    "ALT-DIARY-001",
+    "ALT-DIARY-002",
+    "ALT-DIARY-003",
+    "ALT-DIARY-004",
+    "ALT-RISC-001",
+    "ALT-RISC-002",
+    "ALT-RISC-003",
+    "ALT-RISC-004",
+    "ALT-RISC-005",
+    "ALT-SAFE-001",
+    "ALT-SAFE-002",
+    "ALT-SAFE-003"
+  ],
+  "excluded_records": [
+    {
+      "record_id": "ALT-DIARY-WIP-001",
+      "reasons": [
+        "WIP"
+      ]
+    },
+    {
+      "record_id": "ALT-RISC-006",
+      "reasons": [
+        "WIP"
+      ]
+    },
+    {
+      "record_id": "ALT-RISC-007",
+      "reasons": [
+        "approved_after_cutoff"
+      ]
+    },
+    {
+      "record_id": "ALT-RISC-008",
+      "reasons": [
+        "outside_business_period",
+        "approved_after_cutoff"
+      ]
+    }
+  ],
+  "inventory": {
+    "total": 16,
+    "published": 14,
+    "wip": 2,
+    "eligible": 12,
+    "eligible_modules": {
+      "RISC": 5,
+      "SiteDiary": 4,
+      "Safety": 3
+    },
+    "safety_inspections": 2
+  },
+  "questions": [
+    {
+      "question_id": "Q1",
+      "question": "How many RISC inspection records and initial requests were there in October?",
+      "expected_result": {
+        "inspection_records": 5,
+        "initial_requests": 4,
+        "inspection_record_source_ids": [
+          "ALT-RISC-001",
+          "ALT-RISC-002",
+          "ALT-RISC-003",
+          "ALT-RISC-004",
+          "ALT-RISC-005"
+        ],
+        "initial_request_source_ids": [
+          "ALT-RISC-001",
+          "ALT-RISC-002",
+          "ALT-RISC-004",
+          "ALT-RISC-005"
+        ],
+        "initial_approved": 2,
+        "all_approved": 3
+      },
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ],
+      "reason": "Count eligible RISC rows; initial requests additionally require reinspection_of=null. A reinspection is a separate event, not a version deduplication rule."
+    },
+    {
+      "question_id": "Q2",
+      "question": "Which RISC inspections were rejected?",
+      "expected_result": {
+        "record_ids": [
+          "ALT-RISC-002",
+          "ALT-RISC-004"
+        ],
+        "count": 2
+      },
+      "source_ids": [
+        "ALT-RISC-002",
+        "ALT-RISC-004"
+      ],
+      "reason": "Eligible RISC with inspection_result=Rejected. Publication status is checked separately."
+    },
+    {
+      "question_id": "Q3",
+      "question": "Which rejected RISC has no approved reinspection by month-end?",
+      "expected_result": {
+        "record_ids": [
+          "ALT-RISC-004"
+        ],
+        "count": 1
+      },
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ],
+      "reason": "Start with rejected initial requests; remove any whose ID is referenced by an eligible Approved reinspection. The evidence set is ALL eligible RISC, including the search for absent resolutions. WIP and late approvals do not resolve a rejection at the cutoff."
+    },
+    {
+      "question_id": "Q4",
+      "question": "Which closed safety findings exceeded their due dates, and by how many days?",
+      "expected_result": {
+        "findings": [
+          {
+            "record_id": "ALT-SAFE-001",
+            "due_date": "2026-10-12",
+            "closed_date": "2026-10-15",
+            "late_days": 3
+          },
+          {
+            "record_id": "ALT-SAFE-002",
+            "due_date": "2026-10-25",
+            "closed_date": "2026-10-30",
+            "late_days": 5
+          }
+        ],
+        "count": 2
+      },
+      "source_ids": [
+        "ALT-SAFE-001",
+        "ALT-SAFE-002",
+        "ALT-SAFE-003"
+      ],
+      "reason": "Require closure on/before as_of and closed_date>due_date. Calendar-day difference; open-overdue findings are excluded from this answer. Source set includes every eligible Safety finding checked."
+    },
+    {
+      "question_id": "Q5",
+      "question": "Which safety findings remained open at month-end?",
+      "expected_result": {
+        "findings": [],
+        "count": 0
+      },
+      "source_ids": [
+        "ALT-SAFE-001",
+        "ALT-SAFE-002",
+        "ALT-SAFE-003"
+      ],
+      "reason": "No closure by as_of; due_date<as_of means overdue. Calendar-day differences use 2026-10-31, never the computer clock. Empty result still retains the full checked Safety evidence set."
+    },
+    {
+      "question_id": "Q6",
+      "question": "What happened on 14 October, and which work front was affected?",
+      "expected_result": {
+        "date": "2026-10-14",
+        "records": [
+          {
+            "record_id": "ALT-DIARY-002",
+            "work_front": "WF1",
+            "description": "Fictional daily record for piling.",
+            "issues": [
+              "Fictional heat event: WF1 piling suspended for half a day."
+            ]
+          }
+        ]
+      },
+      "source_ids": [
+        "ALT-DIARY-002"
+      ],
+      "reason": "Retrieve all eligible records dated 2026-10-14. The diary issues contain the fictional weather/heat interruption; other same-date records are listed without inventing causal links."
+    },
+    {
+      "question_id": "Q7",
+      "question": "What work was recorded on WF1 this month?",
+      "expected_result": {
+        "work_front": "WF1",
+        "record_count": 4,
+        "records": [
+          {
+            "record_id": "ALT-DIARY-002",
+            "module": "SiteDiary",
+            "date": "2026-10-14",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "WF1 piling recorded during the remaining half day (fictional)."
+            ]
+          },
+          {
+            "record_id": "ALT-DIARY-004",
+            "module": "SiteDiary",
+            "date": "2026-10-31",
+            "description": "Fictional daily record for piling.",
+            "works_completed": [
+              "Piling activities recorded on 2026-10-31 (fictional)."
+            ]
+          },
+          {
+            "record_id": "ALT-RISC-004",
+            "module": "RISC",
+            "date": "2026-10-18",
+            "description": "Fictional piling inspection rejected.",
+            "works_completed": []
+          },
+          {
+            "record_id": "ALT-SAFE-002",
+            "module": "Safety",
+            "date": "2026-10-18",
+            "description": "Fictional piling-zone barrier issue. Rectification recorded on 2026-10-30.",
+            "works_completed": []
+          }
+        ]
+      },
+      "source_ids": [
+        "ALT-DIARY-002",
+        "ALT-DIARY-004",
+        "ALT-RISC-004",
+        "ALT-SAFE-002"
+      ],
+      "reason": "All eligible WF1 records, grouped by module when presented. Daily works supply recorded activities; inspections and findings give context, not inferred physical quantities or percentage progress."
+    },
+    {
+      "question_id": "Q8",
+      "question": "Show Published records for WF2 between 10 October and 20 October.",
+      "expected_result": {
+        "work_front": "WF2",
+        "from": "2026-10-10",
+        "to": "2026-10-20",
+        "count": 6,
+        "record_ids": [
+          "ALT-DIARY-001",
+          "ALT-DIARY-003",
+          "ALT-RISC-002",
+          "ALT-RISC-003",
+          "ALT-SAFE-001",
+          "ALT-SAFE-003"
+        ]
+      },
+      "source_ids": [
+        "ALT-DIARY-001",
+        "ALT-DIARY-003",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-SAFE-001",
+        "ALT-SAFE-003"
+      ],
+      "reason": "Apply WF2 and inclusive date boundaries 2026-10-10..2026-10-20 to the already cutoff-filtered Published snapshot."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+
+> dwss-reporting-assistant@2.0.0 check:clean
+> node scripts/check-public-clean.mjs
+
+Word XML clean: evidence/p1/demo.docx
+(node:4926) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Word XML clean: evidence/p1/session.json / V-86e0a248-4669-4f53-9a91-e2a7a49158c0
+Word XML clean: tests/fixtures/C-0.1-review-session.json / V-7d65b9ff-3971-435e-a78b-152969113916
+Word XML clean: tests/fixtures/D-1.0-session.json / V-7d65b9ff-3971-435e-a78b-152969113916
+Word XML clean: tests/fixtures/D-1.0-session.json / V-16cf7aff-9ef5-4eda-b067-f7d193115432
+Public scan passed: 27 files plus regenerated Word exports.

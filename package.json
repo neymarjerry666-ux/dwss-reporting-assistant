@@ -1,0 +1,12 @@
+{
+  "name": "dwss-reporting-assistant",
+  "version": "2.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test",
+    "check:clean": "node scripts/check-public-clean.mjs",
+    "verify": "npm test && python3 scripts/build-expected.py --check && python3 scripts/audit-counts.py && python3 scripts/verify-audit.py evidence/p2 && python3 scripts/verify-export.py evidence/p1/demo.docx evidence/p1/session.json && python3 scripts/check-static.py && python3 eval/test_scoring.py && python3 eval/run_eval.py --mode deterministic --check && npm run check:clean"
+  }
+}

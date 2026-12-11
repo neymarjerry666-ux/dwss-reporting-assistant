@@ -1,0 +1,4 @@
+﻿"issue_id","rule_code","severity","record_id","module","work_front","field","message","recommended_action","escalation_role"
+"QA-1","WIP_UNPUBLISHED","Medium","RISC-WIP-001","RISC","WF3","publication_status","Unpublished record","Publish before cutoff or defer to the next report.","Site Agent"
+"QA-2","WIP_UNPUBLISHED","Medium","RISC-WIP-002","RISC","WF3","publication_status","Unpublished record","Publish before cutoff or defer to the next report.","Site Agent"
+"QA-3","WIP_UNPUBLISHED","Medium","DIARY-WIP-001","SiteDiary","WF3","publication_status","Unpublished record","Publish before cutoff or defer to the next report.","Site Agent"

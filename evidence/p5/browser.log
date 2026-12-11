@@ -1,0 +1,43 @@
+Local Pages subpath simulation, Chrome 158.0.8127.89
+Quality: Data Eligibility Rate 96.30%  78 of 81 records  Excluded Records 3  WIP / late / outside period  High-Severity QA Flags 0  3 Medium · 0 Info  Avg Approval Lag (Days) 0.23  78 approvals · UTC+8
+Exact saved CSV match: dwss_records_clean.csv
+Exact saved CSV match: dwss_quality_issues.csv
+Exact saved CSV match: dwss_kpi_summary.csv
+Exact saved CSV match: dwss_workfront_summary.csv
+Q4 SAFE-003: 5 days late (due 2026-10-12; closed 2026-10-17).
+Q3 Unresolved initial rejections: RISC-038.
+4/4 guardrail samples blocked confirmation and Word export.
+{
+  "checked_at": "2026-12-02T20:10:41.833829+00:00",
+  "app": "DWSS-2.0",
+  "docx": "demo.docx",
+  "bytes": 16776,
+  "version": "V-1851bb89-35f3-4df1-8836-51b632a9d841",
+  "fingerprint": "f1c087fbc2a3c035fac4547becb704b650a5a21271dd7b9654dce3b078626e31",
+  "claims": 11,
+  "links": 237,
+  "embedded": 78,
+  "distinct_numeric_bookmarks": 78,
+  "checks": {
+    "session, selected version, fixed snapshot and SHA-256 agree": true,
+    "each last review binds exactly these words, sources, data and version": true,
+    "eligible publication, business date and approval instant for every used source": true,
+    "OOXML package CRC and main parts": true,
+    "internal relationships only": true,
+    "four body sections, then usage and source annexes": true,
+    "body project, period, Synthetic label and template mode": true,
+    "exact claim paragraphs, claim order and displayed citation order in body": true,
+    "every bookmark has one unique numeric start and matching local end": true,
+    "each body hyperlink resolves to the matching labeled source paragraph": true,
+    "every embedded record has the exact eligible as-of fields and revision": true,
+    "Annex A exact section methods, counts, reviewer, cutoff and runtime disclosure": true,
+    "Annex B dataset, version, canonicalization, fingerprint and limits": true,
+    "Annex B metric definitions and complete ordered evidence": true,
+    "every edit, deletion and review event reproduced in order": true,
+    "original wording and sources of edited claims present separately from events": true
+  },
+  "limit": "OOXML structure only. Word appearance and navigation require manual checks."
+}
+
+Served from dist: app.mjs, core/audit.mjs, core/csv-import.mjs, core/data.mjs, core/diff.mjs, core/files.mjs, core/query.mjs, core/report.mjs, core/session.mjs, core/word.mjs, data/ai-guardrail-samples.json, data/demo.json, data/sample-dwss-template.csv, guardrail.mjs, index.html, quality.mjs, styles.css, vendor/docx.iife.js
+PASS: no external or out-of-prefix requests, missing assets, page or console errors.

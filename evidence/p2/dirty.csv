@@ -1,0 +1,5 @@
+﻿"record_id","module","date","work_front","work_front_name","publication_status","revision","approved_by_role","approved_at","description","inspection_item","location","inspection_result","reinspection_of","weather","works_completed","issues","plan_next_day","inspection_id","finding","severity","due_date","closed_date","business_status"
+"RISC-001","RISC","2026-10-01","WF1","Piling","Published","1","Demo checking role (fictional)","2026-10-01T18:00:00+08:00","Two
+lines","Piling inspection","WF1 demo zone","Approved","","","","","","","","","","",""
+"RISC-001","RISC","2026-10-01","WF1","Piling","Published","1","","2026-10-01T18:00:00+08:00","Fictional piling inspection approved.","Piling inspection","WF1 demo zone","Approved","","","","","","","","","","",""
+"<img src=x onerror=alert(1)>","RISC","2026-10-01","WF1","Piling","Published","1","Demo checking role (fictional)","2026-09-30T00:00:00Z","Fictional piling inspection approved.","Piling inspection","WF1 demo zone","Approved","","","","","","","","","","",""

@@ -1,0 +1,50 @@
+{
+  "chrome": "158.0.8127.89",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "table": {
+        "width": 1036,
+        "scroll": 1036,
+        "rows": 78,
+        "fit": true
+      },
+      "summaries": [
+        "SAFE-003 · Actual (closed)\n5 calendar days late\ndue_date\n2026-10-12\nclosed_date\n2026-10-17\nas_of\n2026-10-31",
+        "SAFE-007 · Open as of 2026-10-31\n3 calendar days overdue\ndue_date\n2026-10-28\nclosed_date\nOpen\nas_of\n2026-10-31"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "table": {
+        "width": 962,
+        "scroll": 962,
+        "rows": 78,
+        "fit": true
+      },
+      "summaries": [
+        "SAFE-003 · Actual (closed)\n5 calendar days late\ndue_date\n2026-10-12\nclosed_date\n2026-10-17\nas_of\n2026-10-31",
+        "SAFE-007 · Open as of 2026-10-31\n3 calendar days overdue\ndue_date\n2026-10-28\nclosed_date\nOpen\nas_of\n2026-10-31"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "table": {
+        "width": 314,
+        "scroll": 314,
+        "rows": 78,
+        "fit": true
+      },
+      "summaries": [
+        "SAFE-003 · Actual (closed)\n5 calendar days late\ndue_date\n2026-10-12\nclosed_date\n2026-10-17\nas_of\n2026-10-31",
+        "SAFE-007 · Open as of 2026-10-31\n3 calendar days overdue\ndue_date\n2026-10-28\nclosed_date\nOpen\nas_of\n2026-10-31"
+      ],
+      "errors": []
+    }
+  ]
+}

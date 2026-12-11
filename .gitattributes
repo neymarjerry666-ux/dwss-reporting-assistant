@@ -1,0 +1,6 @@
+# Preserve BOM and CRLF for byte-for-byte browser export checks.
+evidence/p2/*.csv -text
+dist/data/*.csv -text
+
+# Preserve the reviewed bundle checksum.
+dist/vendor/docx.iife.js -text

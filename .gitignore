@@ -1,0 +1,8 @@
+.runtime/
+node_modules/
+__pycache__/
+.DS_Store
+.env*
+
+eval/results/*
+!eval/results/deterministic.json

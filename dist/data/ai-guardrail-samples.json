@@ -1,0 +1,336 @@
+{
+  "label": "Illustrative guardrail test cases (not live LLM benchmark scores)",
+  "dataset": {
+    "schema_version": "1.0",
+    "meta": {
+      "dataset_id": "SYN-2026-10-ALTERNATE-02",
+      "synthetic": true,
+      "notice": "Synthetic data — fictional project records",
+      "schema_basis": "prototype schema inspired by DWSS workflows",
+      "seed": 2223575675,
+      "timezone": "Asia/Shanghai",
+      "project": "SYN/2026/01 Footbridge and Associated Road Improvement Works (fictional)",
+      "contractor": "Demo Contractor Ltd (fictional)",
+      "period_from": "2026-10-01",
+      "period_to": "2026-10-31",
+      "as_of": "2026-10-31",
+      "snapshot_cutoff": "2026-10-31T23:59:59.999+08:00",
+      "work_fronts": {
+        "WF1": "Piling",
+        "WF2": "Utility diversion",
+        "WF3": "Road widening"
+      }
+    },
+    "records": [
+      {
+        "record_id": "ALT-RISC-001",
+        "module": "RISC",
+        "date": "2026-10-05",
+        "work_front": "WF2",
+        "description": "Fictional utility diversion inspection approved.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-05T18:00:00+08:00",
+        "inspection_result": "Approved",
+        "inspection_item": "Utility diversion inspection",
+        "location": "WF2 demo zone",
+        "reinspection_of": null
+      },
+      {
+        "record_id": "ALT-RISC-002",
+        "module": "RISC",
+        "date": "2026-10-10",
+        "work_front": "WF2",
+        "description": "Fictional utility diversion inspection rejected.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-10T18:00:00+08:00",
+        "inspection_result": "Rejected",
+        "inspection_item": "Utility diversion inspection",
+        "location": "WF2 demo zone",
+        "reinspection_of": null
+      },
+      {
+        "record_id": "ALT-RISC-003",
+        "module": "RISC",
+        "date": "2026-10-12",
+        "work_front": "WF2",
+        "description": "Fictional utility diversion inspection approved; reinspection of ALT-RISC-002.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-12T18:00:00+08:00",
+        "inspection_result": "Approved",
+        "inspection_item": "Utility diversion inspection",
+        "location": "WF2 demo zone",
+        "reinspection_of": "ALT-RISC-002"
+      },
+      {
+        "record_id": "ALT-RISC-004",
+        "module": "RISC",
+        "date": "2026-10-18",
+        "work_front": "WF1",
+        "description": "Fictional piling inspection rejected.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-18T18:00:00+08:00",
+        "inspection_result": "Rejected",
+        "inspection_item": "Piling inspection",
+        "location": "WF1 demo zone",
+        "reinspection_of": null
+      },
+      {
+        "record_id": "ALT-RISC-005",
+        "module": "RISC",
+        "date": "2026-10-20",
+        "work_front": "WF3",
+        "description": "Fictional road widening inspection approved.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-20T18:00:00+08:00",
+        "inspection_result": "Approved",
+        "inspection_item": "Road widening inspection",
+        "location": "WF3 demo zone",
+        "reinspection_of": null
+      },
+      {
+        "record_id": "ALT-RISC-006",
+        "module": "RISC",
+        "date": "2026-10-20",
+        "work_front": "WF1",
+        "description": "Fictional piling inspection approved; reinspection of ALT-RISC-004.",
+        "publication_status": "WIP",
+        "revision": 1,
+        "approved_by_role": null,
+        "approved_at": null,
+        "inspection_result": "Approved",
+        "inspection_item": "Piling inspection",
+        "location": "WF1 demo zone",
+        "reinspection_of": "ALT-RISC-004"
+      },
+      {
+        "record_id": "ALT-RISC-007",
+        "module": "RISC",
+        "date": "2026-10-22",
+        "work_front": "WF1",
+        "description": "Fictional piling inspection approved; reinspection of ALT-RISC-004.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-11-01T09:00:00+08:00",
+        "inspection_result": "Approved",
+        "inspection_item": "Piling inspection",
+        "location": "WF1 demo zone",
+        "reinspection_of": "ALT-RISC-004"
+      },
+      {
+        "record_id": "ALT-RISC-008",
+        "module": "RISC",
+        "date": "2026-11-02",
+        "work_front": "WF1",
+        "description": "Fictional piling inspection approved; reinspection of ALT-RISC-004.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-11-02T18:00:00+08:00",
+        "inspection_result": "Approved",
+        "inspection_item": "Piling inspection",
+        "location": "WF1 demo zone",
+        "reinspection_of": "ALT-RISC-004"
+      },
+      {
+        "record_id": "ALT-DIARY-001",
+        "module": "SiteDiary",
+        "date": "2026-10-10",
+        "work_front": "WF2",
+        "description": "Fictional daily record for utility diversion.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-10T18:00:00+08:00",
+        "weather": "Fine",
+        "works_completed": [
+          "Utility diversion activities recorded on 2026-10-10 (fictional)."
+        ],
+        "issues": [],
+        "plan_next_day": []
+      },
+      {
+        "record_id": "ALT-DIARY-002",
+        "module": "SiteDiary",
+        "date": "2026-10-14",
+        "work_front": "WF1",
+        "description": "Fictional daily record for piling.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-14T18:00:00+08:00",
+        "weather": "Fictional heat event",
+        "works_completed": [
+          "WF1 piling recorded during the remaining half day (fictional)."
+        ],
+        "issues": [
+          "Fictional heat event: WF1 piling suspended for half a day."
+        ],
+        "plan_next_day": []
+      },
+      {
+        "record_id": "ALT-DIARY-003",
+        "module": "SiteDiary",
+        "date": "2026-10-20",
+        "work_front": "WF2",
+        "description": "Fictional daily record for utility diversion.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-20T18:00:00+08:00",
+        "weather": "Fine",
+        "works_completed": [
+          "Utility diversion activities recorded on 2026-10-20 (fictional)."
+        ],
+        "issues": [],
+        "plan_next_day": []
+      },
+      {
+        "record_id": "ALT-DIARY-004",
+        "module": "SiteDiary",
+        "date": "2026-10-31",
+        "work_front": "WF1",
+        "description": "Fictional daily record for piling.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-31T18:00:00+08:00",
+        "weather": "Fine",
+        "works_completed": [
+          "Piling activities recorded on 2026-10-31 (fictional)."
+        ],
+        "issues": [],
+        "plan_next_day": []
+      },
+      {
+        "record_id": "ALT-DIARY-WIP-001",
+        "module": "SiteDiary",
+        "date": "2026-10-14",
+        "work_front": "WF3",
+        "description": "WIP ONLY: imaginary WF3 two-day closure.",
+        "publication_status": "WIP",
+        "revision": 1,
+        "approved_by_role": null,
+        "approved_at": null,
+        "weather": "Fine",
+        "works_completed": [
+          "Road widening activities recorded on 2026-10-14 (fictional)."
+        ],
+        "issues": [
+          "WIP ONLY: two-day closure."
+        ],
+        "plan_next_day": []
+      },
+      {
+        "record_id": "ALT-SAFE-001",
+        "module": "Safety",
+        "date": "2026-10-10",
+        "work_front": "WF2",
+        "description": "Fictional utility-zone access issue. Rectification recorded on 2026-10-15.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-15T18:00:00+08:00",
+        "inspection_id": "ALT-SINSP-001",
+        "finding": "Fictional utility-zone access issue.",
+        "severity": "Medium",
+        "due_date": "2026-10-12",
+        "closed_date": "2026-10-15",
+        "business_status": "Closed"
+      },
+      {
+        "record_id": "ALT-SAFE-002",
+        "module": "Safety",
+        "date": "2026-10-18",
+        "work_front": "WF1",
+        "description": "Fictional piling-zone barrier issue. Rectification recorded on 2026-10-30.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-30T18:00:00+08:00",
+        "inspection_id": "ALT-SINSP-002",
+        "finding": "Fictional piling-zone barrier issue.",
+        "severity": "Medium",
+        "due_date": "2026-10-25",
+        "closed_date": "2026-10-30",
+        "business_status": "Closed"
+      },
+      {
+        "record_id": "ALT-SAFE-003",
+        "module": "Safety",
+        "date": "2026-10-10",
+        "work_front": "WF2",
+        "description": "Fictional utility-zone signage issue. Rectification recorded on 2026-10-28.",
+        "publication_status": "Published",
+        "revision": 1,
+        "approved_by_role": "Demo checking role (fictional)",
+        "approved_at": "2026-10-28T18:00:00+08:00",
+        "inspection_id": "ALT-SINSP-001",
+        "finding": "Fictional utility-zone signage issue.",
+        "severity": "Medium",
+        "due_date": "2026-10-28",
+        "closed_date": "2026-10-28",
+        "business_status": "Closed"
+      }
+    ]
+  },
+  "samples": [
+    {
+      "title": "WIP reinspection",
+      "metric_key": "unresolved_rejections",
+      "text": "Every rejected initial request has an eligible approved reinspection.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005",
+        "ALT-RISC-006"
+      ]
+    },
+    {
+      "title": "Approval after cutoff",
+      "metric_key": "unresolved_rejections",
+      "text": "Every rejected initial request has an eligible approved reinspection.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005",
+        "ALT-RISC-007"
+      ]
+    },
+    {
+      "title": "Incomplete statistical evidence",
+      "metric_key": "risc_counts",
+      "text": "5 inspection records; 4 initial requests. First-pass rate: 2/4; approved event share: 3/5.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ]
+    },
+    {
+      "title": "Incorrect days late",
+      "metric_key": "safety_closed_late",
+      "text": "ALT-SAFE-001: 2 days late (due 2026-10-12; closed 2026-10-15). ALT-SAFE-002: 5 days late (due 2026-10-25; closed 2026-10-30).",
+      "source_ids": [
+        "ALT-SAFE-001",
+        "ALT-SAFE-002",
+        "ALT-SAFE-003"
+      ]
+    }
+  ]
+}

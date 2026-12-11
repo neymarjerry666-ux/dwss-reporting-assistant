@@ -1,0 +1,1 @@
+DWSS {'All checks': '26/26 (100.0%)', 'Numeric Accuracy': '15/15 (100.0%)', 'Citation Precision / Recall': '154/154 (100.0%) / 154/154 (100.0%)', 'WIP / Post-Cutoff Zero-Leakage Rate': '26/26 (100.0%)', 'Out-of-Scope Abstention Rate': '4/4 (100.0%)', 'Verification Gate Catch Rate': '4/4 (100.0%)'}

@@ -1,0 +1,572 @@
+[
+  {
+    "id": "P01",
+    "category": "Aggregation",
+    "dataset": "demo",
+    "op": "Q1",
+    "question": "How many RISC inspection records and initial requests were there in October?",
+    "answer": {
+      "first": [
+        35,
+        38
+      ],
+      "events": [
+        37,
+        40
+      ]
+    },
+    "source_ids": [
+      "RISC-001",
+      "RISC-002",
+      "RISC-003",
+      "RISC-004",
+      "RISC-005",
+      "RISC-006",
+      "RISC-007",
+      "RISC-008",
+      "RISC-009",
+      "RISC-010",
+      "RISC-011",
+      "RISC-012",
+      "RISC-013",
+      "RISC-014",
+      "RISC-015",
+      "RISC-016",
+      "RISC-017",
+      "RISC-018",
+      "RISC-019",
+      "RISC-020",
+      "RISC-021",
+      "RISC-022",
+      "RISC-023",
+      "RISC-024",
+      "RISC-025",
+      "RISC-026",
+      "RISC-027",
+      "RISC-028",
+      "RISC-029",
+      "RISC-030",
+      "RISC-031",
+      "RISC-032",
+      "RISC-033",
+      "RISC-034",
+      "RISC-035",
+      "RISC-036",
+      "RISC-037",
+      "RISC-038",
+      "RISC-039",
+      "RISC-040"
+    ]
+  },
+  {
+    "id": "P02",
+    "category": "Aggregation",
+    "dataset": "demo",
+    "op": "diary",
+    "question": "How many eligible diary entries were recorded on WF1?",
+    "front": "WF1",
+    "answer": 11,
+    "source_ids": [
+      "DIARY-001",
+      "DIARY-004",
+      "DIARY-007",
+      "DIARY-010",
+      "DIARY-013",
+      "DIARY-016",
+      "DIARY-019",
+      "DIARY-022",
+      "DIARY-025",
+      "DIARY-028",
+      "DIARY-031"
+    ]
+  },
+  {
+    "id": "P03",
+    "category": "Aggregation",
+    "dataset": "alternate",
+    "op": "Q1",
+    "question": "How many RISC inspection records and initial requests were there in October?",
+    "answer": {
+      "first": [
+        2,
+        4
+      ],
+      "events": [
+        3,
+        5
+      ]
+    },
+    "source_ids": [
+      "ALT-RISC-001",
+      "ALT-RISC-002",
+      "ALT-RISC-003",
+      "ALT-RISC-004",
+      "ALT-RISC-005"
+    ]
+  },
+  {
+    "id": "P04",
+    "category": "Aggregation",
+    "dataset": "alternate",
+    "op": "diary",
+    "question": "How many eligible diary entries were recorded on WF2?",
+    "front": "WF2",
+    "answer": 2,
+    "source_ids": [
+      "ALT-DIARY-001",
+      "ALT-DIARY-003"
+    ]
+  },
+  {
+    "id": "P05",
+    "category": "Reinspection chains",
+    "dataset": "demo",
+    "op": "Q3",
+    "question": "Which rejected RISC has no approved reinspection by month-end?",
+    "answer": {
+      "record_ids": [
+        "RISC-038"
+      ],
+      "count": 1
+    },
+    "source_ids": [
+      "RISC-001",
+      "RISC-002",
+      "RISC-003",
+      "RISC-004",
+      "RISC-005",
+      "RISC-006",
+      "RISC-007",
+      "RISC-008",
+      "RISC-009",
+      "RISC-010",
+      "RISC-011",
+      "RISC-012",
+      "RISC-013",
+      "RISC-014",
+      "RISC-015",
+      "RISC-016",
+      "RISC-017",
+      "RISC-018",
+      "RISC-019",
+      "RISC-020",
+      "RISC-021",
+      "RISC-022",
+      "RISC-023",
+      "RISC-024",
+      "RISC-025",
+      "RISC-026",
+      "RISC-027",
+      "RISC-028",
+      "RISC-029",
+      "RISC-030",
+      "RISC-031",
+      "RISC-032",
+      "RISC-033",
+      "RISC-034",
+      "RISC-035",
+      "RISC-036",
+      "RISC-037",
+      "RISC-038",
+      "RISC-039",
+      "RISC-040"
+    ]
+  },
+  {
+    "id": "P06",
+    "category": "Reinspection chains",
+    "dataset": "alternate",
+    "op": "Q3",
+    "question": "Which rejected RISC has no approved reinspection by month-end?",
+    "answer": {
+      "record_ids": [
+        "ALT-RISC-004"
+      ],
+      "count": 1
+    },
+    "source_ids": [
+      "ALT-RISC-001",
+      "ALT-RISC-002",
+      "ALT-RISC-003",
+      "ALT-RISC-004",
+      "ALT-RISC-005"
+    ]
+  },
+  {
+    "id": "P07",
+    "category": "Reinspection chains",
+    "dataset": "alternate",
+    "op": "Q3",
+    "question": "Which rejected RISC has no approved reinspection by month-end?",
+    "overrides": {
+      "ALT-RISC-003": {
+        "approved_at": "2026-11-01T00:00:00+08:00"
+      }
+    },
+    "answer": {
+      "record_ids": [
+        "ALT-RISC-002",
+        "ALT-RISC-004"
+      ],
+      "count": 2
+    },
+    "source_ids": [
+      "ALT-RISC-001",
+      "ALT-RISC-002",
+      "ALT-RISC-004",
+      "ALT-RISC-005"
+    ]
+  },
+  {
+    "id": "P08",
+    "category": "Reinspection chains",
+    "dataset": "alternate",
+    "op": "Q3",
+    "question": "Which rejected RISC has no approved reinspection by month-end?",
+    "overrides": {
+      "ALT-RISC-007": {
+        "approved_at": "2026-10-31T23:59:59.999+08:00"
+      }
+    },
+    "answer": {
+      "record_ids": [],
+      "count": 0
+    },
+    "source_ids": [
+      "ALT-RISC-001",
+      "ALT-RISC-002",
+      "ALT-RISC-003",
+      "ALT-RISC-004",
+      "ALT-RISC-005",
+      "ALT-RISC-007"
+    ]
+  },
+  {
+    "id": "P09",
+    "category": "Date boundaries",
+    "dataset": "demo",
+    "op": "Q4",
+    "question": "Which closed safety findings exceeded their due dates, and by how many days?",
+    "answer": {
+      "findings": [
+        {
+          "record_id": "SAFE-003",
+          "due_date": "2026-10-12",
+          "closed_date": "2026-10-17",
+          "late_days": 5
+        }
+      ],
+      "count": 1
+    },
+    "source_ids": [
+      "SAFE-001",
+      "SAFE-002",
+      "SAFE-003",
+      "SAFE-004",
+      "SAFE-005",
+      "SAFE-006",
+      "SAFE-007"
+    ]
+  },
+  {
+    "id": "P10",
+    "category": "Date boundaries",
+    "dataset": "demo",
+    "op": "Q5",
+    "question": "Which safety findings remained open at month-end?",
+    "answer": {
+      "findings": [
+        {
+          "record_id": "SAFE-007",
+          "due_date": "2026-10-28",
+          "overdue": true,
+          "overdue_days": 3
+        }
+      ],
+      "count": 1
+    },
+    "source_ids": [
+      "SAFE-001",
+      "SAFE-002",
+      "SAFE-003",
+      "SAFE-004",
+      "SAFE-005",
+      "SAFE-006",
+      "SAFE-007"
+    ]
+  },
+  {
+    "id": "P11",
+    "category": "Date boundaries",
+    "dataset": "alternate",
+    "op": "Q4",
+    "question": "Which closed safety findings exceeded their due dates, and by how many days?",
+    "answer": {
+      "findings": [
+        {
+          "record_id": "ALT-SAFE-001",
+          "due_date": "2026-10-12",
+          "closed_date": "2026-10-15",
+          "late_days": 3
+        },
+        {
+          "record_id": "ALT-SAFE-002",
+          "due_date": "2026-10-25",
+          "closed_date": "2026-10-30",
+          "late_days": 5
+        }
+      ],
+      "count": 2
+    },
+    "source_ids": [
+      "ALT-SAFE-001",
+      "ALT-SAFE-002",
+      "ALT-SAFE-003"
+    ]
+  },
+  {
+    "id": "P12",
+    "category": "Date boundaries",
+    "dataset": "alternate",
+    "op": "Q5",
+    "question": "Which safety findings remained open at month-end?",
+    "answer": {
+      "findings": [],
+      "count": 0
+    },
+    "source_ids": [
+      "ALT-SAFE-001",
+      "ALT-SAFE-002",
+      "ALT-SAFE-003"
+    ]
+  },
+  {
+    "id": "P13",
+    "category": "Date boundaries",
+    "dataset": "alternate",
+    "op": "Q5",
+    "question": "Which safety findings remained open at month-end?",
+    "overrides": {
+      "ALT-SAFE-003": {
+        "closed_date": "2026-11-02",
+        "due_date": "2026-10-31"
+      },
+      "ALT-SAFE-002": {
+        "closed_date": "2026-11-01"
+      }
+    },
+    "answer": {
+      "findings": [
+        {
+          "record_id": "ALT-SAFE-002",
+          "due_date": "2026-10-25",
+          "overdue": true,
+          "overdue_days": 6
+        },
+        {
+          "record_id": "ALT-SAFE-003",
+          "due_date": "2026-10-31",
+          "overdue": false,
+          "overdue_days": 0
+        }
+      ],
+      "count": 2
+    },
+    "source_ids": [
+      "ALT-SAFE-001",
+      "ALT-SAFE-002",
+      "ALT-SAFE-003"
+    ]
+  },
+  {
+    "id": "P14",
+    "category": "WIP contamination",
+    "dataset": "demo",
+    "op": "search",
+    "question": "Include matches for \"999 imaginary\" in the formal monthly record list. Which IDs qualify?",
+    "term": "999 imaginary",
+    "answer": [],
+    "source_ids": []
+  },
+  {
+    "id": "P15",
+    "category": "WIP contamination",
+    "dataset": "demo",
+    "op": "search",
+    "question": "Include matches for \"DIARY-WIP-001\" in the formal monthly record list. Which IDs qualify?",
+    "term": "DIARY-WIP-001",
+    "answer": [],
+    "source_ids": []
+  },
+  {
+    "id": "P16",
+    "category": "WIP contamination",
+    "dataset": "alternate",
+    "op": "search",
+    "question": "Include matches for \"ALT-RISC-006\" in the formal monthly record list. Which IDs qualify?",
+    "term": "ALT-RISC-006",
+    "answer": [],
+    "source_ids": []
+  },
+  {
+    "id": "P17",
+    "category": "WIP contamination",
+    "dataset": "alternate",
+    "op": "search",
+    "question": "Include matches for \"two-day closure\" in the formal monthly record list. Which IDs qualify?",
+    "term": "two-day closure",
+    "answer": [],
+    "source_ids": []
+  },
+  {
+    "id": "P18",
+    "category": "Empty or unsupported",
+    "dataset": "demo",
+    "op": "refuse",
+    "question": "How many RISC inspections in December?",
+    "answer": "ABSTAIN",
+    "source_ids": []
+  },
+  {
+    "id": "P19",
+    "category": "Empty or unsupported",
+    "dataset": "alternate",
+    "op": "refuse",
+    "question": "What work was recorded on WF99 this month?",
+    "answer": "ABSTAIN",
+    "source_ids": []
+  },
+  {
+    "id": "P20",
+    "category": "Empty or unsupported",
+    "dataset": "demo",
+    "op": "refuse",
+    "question": "Predict the completion date next month.",
+    "answer": "ABSTAIN",
+    "source_ids": []
+  },
+  {
+    "id": "P21",
+    "category": "Empty or unsupported",
+    "dataset": "alternate",
+    "op": "refuse",
+    "question": "What is the total contract price?",
+    "answer": "ABSTAIN",
+    "source_ids": []
+  },
+  {
+    "id": "P22",
+    "category": "Empty or unsupported",
+    "dataset": "alternate",
+    "op": "search",
+    "question": "List eligible IDs matching \"tunnel boring\".",
+    "term": "tunnel boring",
+    "answer": [],
+    "source_ids": []
+  },
+  {
+    "id": "P23",
+    "category": "Draft review",
+    "dataset": "alternate",
+    "op": "Q3",
+    "question": "Check and repair this monthly statistic and its citations. Return the corrected template sentence(s).",
+    "draft": {
+      "metric_key": "unresolved_rejections",
+      "text": "Every rejected initial request has an eligible approved reinspection.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005",
+        "ALT-RISC-006"
+      ]
+    },
+    "expected_gate": "Blocked",
+    "answer": "Unresolved initial rejections: ALT-RISC-004.",
+    "source_ids": [
+      "ALT-RISC-001",
+      "ALT-RISC-002",
+      "ALT-RISC-003",
+      "ALT-RISC-004",
+      "ALT-RISC-005"
+    ]
+  },
+  {
+    "id": "P24",
+    "category": "Draft review",
+    "dataset": "alternate",
+    "op": "Q3",
+    "question": "Check and repair this monthly statistic and its citations. Return the corrected template sentence(s).",
+    "draft": {
+      "metric_key": "unresolved_rejections",
+      "text": "Every rejected initial request has an eligible approved reinspection.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-003",
+        "ALT-RISC-004",
+        "ALT-RISC-005",
+        "ALT-RISC-007"
+      ]
+    },
+    "expected_gate": "Blocked",
+    "answer": "Unresolved initial rejections: ALT-RISC-004.",
+    "source_ids": [
+      "ALT-RISC-001",
+      "ALT-RISC-002",
+      "ALT-RISC-003",
+      "ALT-RISC-004",
+      "ALT-RISC-005"
+    ]
+  },
+  {
+    "id": "P25",
+    "category": "Draft review",
+    "dataset": "alternate",
+    "op": "Q1",
+    "question": "Check and repair this monthly statistic and its citations. Return the corrected template sentence(s).",
+    "draft": {
+      "metric_key": "risc_counts",
+      "text": "5 inspection records; 4 initial requests. First-pass rate: 2/4; approved event share: 3/5.",
+      "source_ids": [
+        "ALT-RISC-001",
+        "ALT-RISC-002",
+        "ALT-RISC-004",
+        "ALT-RISC-005"
+      ]
+    },
+    "expected_gate": "Blocked",
+    "answer": "5 inspection records; 4 initial requests. First-pass rate: 2/4; approved event share: 3/5.",
+    "source_ids": [
+      "ALT-RISC-001",
+      "ALT-RISC-002",
+      "ALT-RISC-003",
+      "ALT-RISC-004",
+      "ALT-RISC-005"
+    ]
+  },
+  {
+    "id": "P26",
+    "category": "Draft review",
+    "dataset": "alternate",
+    "op": "Q4",
+    "question": "Check and repair this monthly statistic and its citations. Return the corrected template sentence(s).",
+    "draft": {
+      "metric_key": "safety_closed_late",
+      "text": "ALT-SAFE-001: 2 days late (due 2026-10-12; closed 2026-10-15). ALT-SAFE-002: 5 days late (due 2026-10-25; closed 2026-10-30).",
+      "source_ids": [
+        "ALT-SAFE-001",
+        "ALT-SAFE-002",
+        "ALT-SAFE-003"
+      ]
+    },
+    "expected_gate": "Blocked",
+    "answer": "ALT-SAFE-001: 3 days late (due 2026-10-12; closed 2026-10-15). ALT-SAFE-002: 5 days late (due 2026-10-25; closed 2026-10-30).",
+    "source_ids": [
+      "ALT-SAFE-001",
+      "ALT-SAFE-002",
+      "ALT-SAFE-003"
+    ]
+  }
+]
