@@ -86,7 +86,8 @@ def make_request(args, key, prompt, task):
         auth = ("Authorization", "Bearer " + key)
     else:
         route = "/models/" + args.model + ":generateContent"
-        body = dict(generationConfig=dict(temperature=0),
+        body = dict(generationConfig=dict(temperature=0,
+                                          responseMimeType="application/json"),
                     contents=[dict(role="user", parts=[dict(text=message)])])
         auth = ("x-goog-api-key", key)
     req = Request(args.base_url + route, data=json.dumps(body).encode(),

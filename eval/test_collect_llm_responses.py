@@ -99,7 +99,9 @@ class CollectorTests(unittest.TestCase):
                     else:
                         route = "/models/test-model:generateContent"
                         self.assertEqual(req.get_header("X-goog-api-key"), self.key)
-                        self.assertEqual(body, dict(generationConfig=dict(temperature=0),
+                        self.assertEqual(body, dict(generationConfig=dict(
+                                         temperature=0,
+                                         responseMimeType="application/json"),
                                          contents=[dict(role="user", parts=[dict(text=message)])]))
                     self.assertEqual(req.full_url, "https://example.org/api" + route)
                 saved = args.out.read_text()

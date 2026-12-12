@@ -36,7 +36,7 @@ python3 eval/collect_llm_responses.py \
 python3 eval/run_eval.py --mode llm-compare --responses eval/results/actual.json
 ```
 
-For Gemini, select `--provider gemini`, set `GEMINI_API_KEY` and use a bare model name. The defaults are [OpenAI Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) and [Gemini generateContent](https://ai.google.dev/api/generate-content). Override `--base-url` only with a trusted HTTPS API root including the version. It receives the provider key in a header. Redirects are blocked. The timeout defaults to 90 seconds.
+For Gemini, select `--provider gemini`, set `GEMINI_API_KEY` and use a bare model name. Gemini requests set `responseMimeType: "application/json"` so responses return raw JSON without Markdown fences. The defaults are [OpenAI Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) and [Gemini generateContent](https://ai.google.dev/api/generate-content). Override `--base-url` only with a trusted HTTPS API root including the version. It receives the provider key in a header. Redirects are blocked. The timeout defaults to 90 seconds.
 
 Each request contains the instructions below and one task, with no history. The collector creates a new file and refuses to overwrite an existing run. It records settings, the exact instructions, UTC timestamps, the benchmark digest and raw provider bodies under `attempts`. Provider-reported versions remain in those bodies. Review the raw output locally before sharing.
 
