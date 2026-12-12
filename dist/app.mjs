@@ -638,22 +638,22 @@ function renderAll() {
     q5 = queryData(data, "Q5").result;
   const cards = [
     [
-      "ELIGIBLE PUBLISHED",
+      "Eligible Published",
       rows.length,
       `${data.records.filter((r) => r.publication_status === "WIP").length} WIP excluded`,
     ],
     [
-      "RISC INSPECTIONS",
+      "RISC Inspections",
       q1.inspection_records,
       `${q1.initial_requests} initial requests`,
     ],
     [
-      "DAILY RECORDS",
+      "Daily Records",
       rows.filter((r) => r.module === "SiteDiary").length,
       "Current cutoff snapshot",
     ],
     [
-      "OPEN SAFETY FINDINGS",
+      "Open Safety Findings",
       q5.count,
       `${q5.findings.filter((r) => r.overdue).length} overdue at month-end`,
     ],
