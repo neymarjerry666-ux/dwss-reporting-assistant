@@ -1,30 +1,29 @@
 # P4 · English portfolio acceptance record
 
-3 December 2026 · Local checks only · Synthetic project records
+14 December 2026 · Synthetic project records · Redesigned slate-navy A4 dossier
 
 ## Browser and print
 
-[HTML source](../../portfolio/DWSS_Portfolio_Case_Study_EN.html) · [Print PDF](DWSS_Portfolio_Case_Study_EN.pdf) · [Browser and page-size log](browser.log)
+[HTML source](../../portfolio/DWSS_Portfolio_Case_Study_EN.html) · [Stylesheet](../../portfolio/portfolio.css) · [Vector QR](../../portfolio/qr-demo.svg) · [Print PDF](DWSS_Portfolio_Case_Study_EN.pdf)
 
-Headless Chrome 158.0.8127.89 loaded both original 1440 × 900 P1 images from local files. The layout crops them to the register columns and the C09 wording change. The diagram and citation path are authored illustrations. The anchor `src_74` comes from the saved Word XML.
+Headless Chrome printed the redesigned Swiss architectural slate-navy layout (`Optima` display headings, `SF Pro Text` body/tables, `SF Mono` identifiers) to exactly two portrait A4 pages (`594.96 × 841.92 pt`, zero vertical overflow on both sheets). Page 1 embeds fresh 2× captures of the redesigned web workspace (`ui-register.png`, `ui-review-diff.png`), a horizontal six-stage pipeline, the Word citation chain (`C09 → [SAFE-003] → src_74 → Annex B`), and a lossless vector QR code verified to decode to `https://neymarjerry666-ux.github.io/dwss-reporting-assistant/`. Page 2 enlarges the 16:9 Power BI drop-in showcase to `122 × 68.6 mm` alongside the seven-rule escalation rail and pairs deterministic DWSS results against scored `gemini/gemini-3.5-flash-lite` 26-task blind benchmark figures.
 
-| Sheet | Browser capture | PDF rendered at 150 dpi |
+| Sheet | Browser capture | PDF rendered at 200 dpi |
 |---|---|---|
-| Governance and Word delivery | [Screen 1](browser-1.png) | [Print 1](print-1.png) |
-| Audit and verification results | [Screen 2](browser-2.png) | [Print 2](print-2.png) |
+| Governance, UI evidence and traceability | [Screen 1](browser-1.png) | [Print 1](print-1.png) |
+| Audit controls, BI handoff and benchmark | [Screen 2](browser-2.png) | [Print 2](print-2.png) |
 
-Open the HTML with the evidence folder in place. Print portrait at 100%, respect the CSS A4 size and 12 mm margins, enable backgrounds and disable browser headers and footers. Chrome produced exactly two A4 pages (594.96 × 841.92 pt). Both print content boxes matched their scroll dimensions. Visual inspection of both rendered pages confirmed the diagram, screenshot details, tables and folios stayed on the intended pages.
+Color discipline audit confirmed zero unauthorized green or teal values across `portfolio/portfolio.css`, `portfolio/DWSS_Portfolio_Case_Study_EN.html`, and `portfolio/qr-demo.svg` (only `#166534`, `#ecfdf5`, and `#bbf7d0` appear, strictly bound to pass badges and 100% benchmark pass cells).
 
-The SOP and executive brief each printed on one A4 page using Marked and Chrome with 15 mm margins, 10.5 pt Arial body text, 1.38 line spacing and 10 pt tables. Other Markdown viewers may paginate differently.
+## Verification
 
-## Local verification
-
-- [Regression and CSV log](verify.log) — `npm run verify` passed 131 Node tests, four Python scoring tests and 26 deterministic cases. Independent checks found no discrepancies. `python3 scripts/verify-audit.py evidence/p2` matched all four baseline downloads byte for byte.
-- [Word check](word.json) — all 16 checks passed against the saved P1 session. See the [README](../../README.md) for the command.
-- [Final public scan](clean.log) — `node scripts/check-public-clean.mjs` covers the README, docs, portfolio source and this summary. P4 Markdown was added to the scan. A supplementary check applied the same text rule to extracted PDF text, metadata and P4 logs. Raster content was reviewed visually. The Node storage warning did not prevent completion.
+- `npm run verify` — passed 131 Node tests, 4 Python scoring tests, independent Python/SQLite reconciliation, P2 byte-for-byte CSV audit, 16/16 Word OOXML & SHA-256 checks, static asset scan, 26/26 deterministic benchmark check, and `npm run check:clean` (covering `portfolio/` HTML, CSS, and SVG).
+- PDF geometry, text cleanliness, and QR scan check — confirmed exactly 2 A4 pages, 0 prohibited terms in extracted PDF text and metadata, and exact QR URL decoding directly from rendered `print-1.png`.
+- Visual inspection of both 200 dpi rendered pages confirmed clean margins, flush grid alignment, legible UI plates, and zero clipping or page-break leaks.
 
 ## Evidence and pending items
 
 [P1 confirmed example](../p1/summary.md) · [P2 audit and export schema](../p2/summary.md) · [P3 checks](../p3/summary.md) · [Benchmark](../../eval/EVAL_REPORT.md) · [Field definitions](../../data/field-map.md)
 
-TBD / pending actual run for Power BI Desktop, DAX and the dashboard capture, and for Word desktop navigation and its screenshot. Demo URL and QR await publication and a scan check. External LLM results remain **Pending actual LLM run**. The escalation matrix proposes responsibilities. No live service, production approval or remote CI run is claimed.
+- Verified: live GitHub Pages URL & scanned QR, manual click-through bookmark navigation in Microsoft Word on macOS (no desktop screenshot attached), and scored 26-task external LLM benchmark (`gemini/gemini-3.5-flash-lite`).
+- Remaining pending item: Power BI Desktop PBIX model, DAX validation, and final 16:9 dashboard screenshot (`TBD / pending Step 3 Windows run`), reserved in Page 2's drop-in `122 × 68.6 mm` frame. No production DWSS API connection, authenticated identity, or formal sign-off is claimed.

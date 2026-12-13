@@ -1,0 +1,789 @@
+@page {
+  size: A4;
+  margin: 11mm 12mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-display: "Optima", -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+
+  --paper: #ffffff;
+  --surface: #f6f8fb;
+  --canvas: #e5e9f0;
+  --ink: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #526071;
+  --rule: #d6dde8;
+  --rule-light: #e6ebf2;
+
+  --navy: #243b5a;
+  --navy-accent: #27446e;
+  --navy-soft: #edf2f8;
+  --navy-border: #c5d3e6;
+
+  /* Strictly reserved for pass-related status pills & 100% pass metrics */
+  --pass-ink: #166534;
+  --pass-bg: #ecfdf5;
+  --pass-border: #bbf7d0;
+
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+
+  --danger-ink: #991b1b;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink-body);
+  font: 8.7pt/1.42 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  margin: 7mm auto;
+  padding: 11mm 12mm;
+  background: var(--paper);
+  box-shadow: 0 3mm 12mm rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+}
+
+article.page {
+  height: 275mm;
+  display: flex;
+  flex-direction: column;
+  gap: 3.4mm;
+}
+
+.sheet-p1 article.page {
+  gap: 4.5mm;
+}
+
+article.page > * {
+  flex: none;
+}
+
+h1, h2, h3, p, figure, ul {
+  margin: 0;
+}
+
+a {
+  color: var(--navy-accent);
+  text-decoration: none;
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 7.7pt;
+}
+
+/* Masthead & Footer */
+header.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 2mm;
+  border-bottom: 1.5pt solid var(--navy);
+  font-family: var(--font-display);
+  font-size: 8.6pt;
+}
+
+header.masthead .doc-title {
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+header.masthead .doc-author {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+footer.folio {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 2mm;
+  border-top: 0.75pt solid var(--rule);
+  font-size: 7.8pt;
+  color: var(--ink-muted);
+}
+
+footer.folio strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+footer.folio .page-num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Asymmetric Hero + Spec Rail */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 5mm;
+  align-items: start;
+}
+
+.hero-copy h1 {
+  font-family: var(--font-display);
+  font-size: 19.6pt;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 2mm;
+}
+
+.hero-copy p {
+  font-size: 8.8pt;
+  line-height: 1.44;
+  color: var(--ink-body);
+}
+
+.spec-rail {
+  border-left: 1pt solid var(--rule);
+  padding-left: 3.8mm;
+  display: grid;
+  gap: 1.3mm;
+  font-size: 7.8pt;
+  line-height: 1.32;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 16mm 1fr;
+  gap: 2mm;
+  align-items: baseline;
+}
+
+.spec-row dt {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.spec-row dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Section Headers */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  margin-bottom: 2mm;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 10.8pt;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--navy);
+}
+
+.section-head .meta {
+  font-size: 7.7pt;
+  color: var(--ink-muted);
+}
+
+.note {
+  margin-top: 1.8mm;
+  font-size: 7.8pt;
+  line-height: 1.38;
+  color: var(--ink-muted);
+}
+
+/* 6-Stage Horizontal Governance Pipeline */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2.2mm;
+}
+
+.stage {
+  position: relative;
+  background: var(--surface);
+  border: 0.75pt solid var(--rule);
+  border-radius: 3px;
+  padding: 2.1mm 2.3mm 2.2mm;
+}
+
+.stage + .stage::before {
+  content: "›";
+  position: absolute;
+  left: -1.65mm;
+  top: 50%;
+  transform: translateY(-54%);
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.stage-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  font-weight: 600;
+  color: var(--navy-accent);
+  margin-bottom: 0.6mm;
+}
+
+.stage strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 8.7pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.7mm;
+}
+
+.stage span {
+  display: block;
+  font-size: 7.2pt;
+  line-height: 1.28;
+  color: var(--ink-muted);
+}
+
+.stage.stage-final {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.stage.stage-final .stage-num {
+  color: var(--navy-border);
+}
+
+.stage.stage-final strong {
+  color: var(--paper);
+}
+
+.stage.stage-final span {
+  color: #dbe4f0;
+}
+
+/* 2-Up UI Evidence Plates */
+.plates-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+}
+
+.plate-frame {
+  background: var(--surface);
+  border: 0.75pt solid var(--rule);
+  border-radius: 4px;
+  padding: 1mm;
+  height: 47.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.plate-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+}
+
+.plates-grid figcaption {
+  margin-top: 1.8mm;
+  font-size: 7.9pt;
+  line-height: 1.36;
+  color: var(--ink-body);
+}
+
+.plates-grid figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Citation Chain Technical Schematic */
+.callout-strip {
+  background: var(--surface);
+  border: 0.75pt solid var(--rule);
+  border-left: 2.5pt solid var(--navy);
+  border-radius: 3px;
+  padding: 2.8mm 3.6mm;
+}
+
+.callout-strip h3 {
+  font-family: var(--font-display);
+  font-size: 9.4pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1.6mm;
+}
+
+.chain-nodes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.8mm;
+  margin-bottom: 1.6mm;
+}
+
+.chain-node {
+  display: inline-block;
+  padding: 0.9mm 2.2mm;
+  background: var(--paper);
+  border: 0.75pt solid var(--navy-border);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 7.7pt;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.chain-arrow {
+  color: var(--ink-muted);
+  font-size: 8.5pt;
+  font-weight: 600;
+}
+
+.callout-strip p {
+  font-size: 8pt;
+  line-height: 1.38;
+  color: var(--ink-body);
+}
+
+/* Unified 4-Column Hairline Verification Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75pt;
+  background: var(--rule);
+  border: 0.75pt solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.kpi-cell {
+  background: var(--paper);
+  padding: 2.4mm 3mm;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5mm;
+  margin-bottom: 0.8mm;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 13.6pt;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.kpi-label {
+  font-size: 7.5pt;
+  line-height: 1.28;
+  color: var(--ink-muted);
+}
+
+.pass-pill {
+  display: inline-block;
+  padding: 0.45mm 1.7mm;
+  border-radius: 99px;
+  background: var(--pass-bg);
+  border: 0.6pt solid var(--pass-border);
+  color: var(--pass-ink);
+  font-family: var(--font-sans);
+  font-size: 6.7pt;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Confirmation & Live Demo QR Band */
+.demo-band {
+  display: grid;
+  grid-template-columns: 1fr 25mm;
+  gap: 4.5mm;
+  align-items: center;
+  padding-top: 2.5mm;
+  border-top: 0.6pt solid var(--rule-light);
+}
+
+.demo-band h3 {
+  font-family: var(--font-display);
+  font-size: 9.4pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1.1mm;
+}
+
+.demo-band p {
+  font-size: 8.1pt;
+  line-height: 1.38;
+  color: var(--ink-body);
+}
+
+.demo-links {
+  margin-top: 1.8mm;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm 4mm;
+  font-size: 7.7pt;
+  color: var(--ink-muted);
+}
+
+.demo-links a {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  font-weight: 500;
+  color: var(--navy-accent);
+  border-bottom: 0.5pt solid var(--navy-border);
+}
+
+.qr-card {
+  width: 25mm;
+  border: 0.75pt solid var(--rule);
+  border-radius: 4px;
+  padding: 1.2mm;
+  background: var(--paper);
+  text-align: center;
+}
+
+.qr-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qr-card span {
+  display: block;
+  margin-top: 0.7mm;
+  font-size: 6.5pt;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Page 2: Power BI 16:9 Showcase + 7-Rule Triage Rail */
+.bi-split {
+  display: grid;
+  grid-template-columns: 122mm 1fr;
+  gap: 4mm;
+  align-items: stretch;
+}
+
+.bi-slot {
+  width: 122mm;
+  height: 68.6mm;
+  border: 1pt dashed var(--navy-border);
+  border-radius: 4px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4mm 6mm;
+}
+
+.bi-slot.bi-filled {
+  border-style: solid;
+  border-color: var(--rule);
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.bi-slot.bi-filled img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bi-slot-badge {
+  display: inline-block;
+  padding: 0.7mm 2.4mm;
+  border-radius: 3px;
+  background: var(--navy-soft);
+  border: 0.6pt solid var(--navy-border);
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 7.1pt;
+  font-weight: 600;
+  margin-bottom: 2.2mm;
+}
+
+.bi-slot strong {
+  font-family: var(--font-display);
+  font-size: 10.4pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1.4mm;
+}
+
+.bi-slot p {
+  font-size: 7.7pt;
+  line-height: 1.38;
+  color: var(--ink-muted);
+  max-width: 96mm;
+}
+
+.bi-checklist {
+  margin-top: 2.4mm;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4mm;
+}
+
+.bi-checklist span {
+  padding: 0.55mm 1.8mm;
+  border-radius: 3px;
+  background: var(--paper);
+  border: 0.6pt solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  color: var(--ink-body);
+}
+
+.triage-rail {
+  height: 68.6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.8mm;
+}
+
+.triage-card {
+  flex: 1;
+  background: var(--paper);
+  border: 0.75pt solid var(--rule);
+  border-radius: 3px;
+  padding: 1.7mm 2.3mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.triage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5mm;
+  margin-bottom: 0.7mm;
+}
+
+.sev-tag {
+  display: inline-block;
+  padding: 0.35mm 1.7mm;
+  border-radius: 3px;
+  font-size: 6.9pt;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.sev-high { background: var(--danger-bg); color: var(--danger-ink); border: 0.5pt solid var(--danger-border); }
+.sev-med { background: var(--warn-bg); color: var(--warn-ink); border: 0.5pt solid var(--warn-border); }
+.sev-info { background: var(--navy-soft); color: var(--navy-accent); border: 0.5pt solid var(--navy-border); }
+
+.triage-owner {
+  font-size: 7pt;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.triage-card p {
+  font-size: 7.15pt;
+  line-height: 1.28;
+  color: var(--ink-body);
+}
+
+/* Data & Benchmark Tables */
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+}
+
+table.data-table th,
+table.data-table td {
+  padding: 1.15mm 2.2mm;
+  border-bottom: 0.6pt solid var(--rule-light);
+  text-align: left;
+  vertical-align: middle;
+}
+
+table.data-table thead th {
+  background: var(--surface);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 7.9pt;
+  border-top: 1pt solid var(--navy);
+  border-bottom: 0.8pt solid var(--rule);
+}
+
+table.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data-table .strong-metric {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Benchmark Micro-Bars */
+.score-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2.2mm;
+}
+
+.score-text {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  white-space: nowrap;
+}
+
+.score-pass {
+  color: var(--pass-ink);
+  font-weight: 600;
+}
+
+.score-gap {
+  color: var(--danger-ink);
+  font-weight: 600;
+}
+
+.score-warn {
+  color: var(--warn-ink);
+  font-weight: 600;
+}
+
+.bar-track {
+  width: 19mm;
+  height: 2.1mm;
+  background: var(--rule-light);
+  border-radius: 99px;
+  overflow: hidden;
+  flex: none;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.bar-pass { background: var(--pass-ink); }
+.bar-warn { background: var(--warn-ink); }
+.bar-gap { background: var(--danger-ink); }
+
+/* 3-Column Observed LLM Failure Mode Strip */
+.failures-grid {
+  margin-top: 2mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.6mm;
+}
+
+.failure-card {
+  background: var(--surface);
+  border: 0.75pt solid var(--rule);
+  border-radius: 3px;
+  padding: 1.9mm 2.4mm;
+}
+
+.failure-card strong {
+  display: block;
+  font-size: 7.6pt;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.7mm;
+}
+
+.failure-card .case-id {
+  font-family: var(--font-mono);
+  color: var(--danger-ink);
+  margin-right: 1mm;
+}
+
+.failure-card p {
+  font-size: 7.3pt;
+  line-height: 1.32;
+  color: var(--ink-body);
+}
+
+/* Bottom 2-Column Engineering Role & Boundaries */
+.boundary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5mm;
+}
+
+.boundary-box {
+  background: var(--surface);
+  border: 0.75pt solid var(--rule);
+  border-left: 2.5pt solid var(--navy);
+  border-radius: 3px;
+  padding: 2mm 3mm;
+}
+
+.boundary-box h3 {
+  font-family: var(--font-display);
+  font-size: 8.9pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.8mm;
+}
+
+.boundary-box p {
+  font-size: 7.55pt;
+  line-height: 1.35;
+  color: var(--ink-body);
+}
+
+/* Print Rules */
+@media print {
+  body {
+    background: var(--paper);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .sheet {
+    width: 100%;
+    height: 275mm;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+
+  .sheet:last-child {
+    break-after: auto;
+  }
+}
