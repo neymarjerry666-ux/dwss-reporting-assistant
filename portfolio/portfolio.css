@@ -13,7 +13,7 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
 
   --paper: #ffffff;
-  --surface: #f6f8fb;
+  --surface: #f3f6fa;
   --canvas: #e5e9f0;
   --ink: #0f172a;
   --ink-body: #334155;
@@ -25,6 +25,8 @@
   --navy-accent: #27446e;
   --navy-soft: #edf2f8;
   --navy-border: #c5d3e6;
+  --slate-mid: #607792;
+  --slate-bar: #8fa3b8;
 
   /* Strictly reserved for 100% pass metrics and verified bars */
   --pass-ink: #166534;
@@ -121,16 +123,32 @@ footer.folio .page-num {
   color: var(--navy);
 }
 
+footer.folio .folio-link {
+  color: var(--navy-accent);
+  border-bottom: 0.5pt solid var(--navy-border);
+}
+
+footer.folio .mono {
+  font-size: 7.8pt;
+}
+
+/* Page Top (locks identical masthead-to-H1 vertical anchor on Pages 1-4) */
+.page-top {
+  display: flex;
+  flex-direction: column;
+  gap: 5.5mm;
+}
+
 /* Page Intro */
 .page-intro {
   display: flex;
   flex-direction: column;
-  gap: 2.5mm;
+  gap: 2.2mm;
 }
 
 .page-intro h1 {
   font-family: var(--font-display);
-  font-size: 23.5pt;
+  font-size: 22.5pt;
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -139,19 +157,40 @@ footer.folio .page-num {
 }
 
 .sheet-cover .page-intro h1 {
-  font-size: 26pt;
+  font-size: 21.5pt;
 }
 
 .page-intro .lead {
-  font-size: 10.3pt;
-  line-height: 1.48;
+  font-size: 9.9pt;
+  line-height: 1.46;
   color: var(--ink-body);
-  max-width: 162mm;
+  max-width: 186mm;
 }
 
-.context-line {
-  font-size: 8.6pt;
-  color: var(--ink-muted);
+/* Accent Callout Strip (Page 1 Contribution & Page 2 Verification Scope) */
+.role-strip,
+.verify-strip {
+  background: var(--surface);
+  border: 0.75pt solid var(--rule);
+  border-left: 2.5pt solid var(--navy);
+  border-radius: 4px;
+  padding: 2.8mm 4.2mm;
+}
+
+.role-strip h2,
+.verify-strip h2 {
+  font-family: var(--font-display);
+  font-size: 10.4pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1mm;
+}
+
+.role-strip p,
+.verify-strip p {
+  font-size: 9.2pt;
+  line-height: 1.43;
+  color: var(--ink-body);
 }
 
 /* Hero Visual Plates */
@@ -170,11 +209,11 @@ footer.folio .page-num {
 }
 
 .hero-workspace {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2880 / 1664;
 }
 
 .hero-diff {
-  aspect-ratio: 1650 / 792;
+  aspect-ratio: 1650 / 696;
 }
 
 .hero-bi {
@@ -183,10 +222,15 @@ footer.folio .page-num {
 }
 
 .plate-caption {
-  margin-top: 2.4mm;
-  font-size: 9pt;
-  line-height: 1.44;
+  margin-top: 2mm;
+  font-size: 8.9pt;
+  line-height: 1.42;
   color: var(--ink-muted);
+}
+
+.plate-caption strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Page 1: 3 Big Scannable Numbers */
@@ -295,152 +339,142 @@ footer.folio .page-num {
 
 .step-block {
   border-top: 1.5pt solid var(--navy);
-  padding-top: 3mm;
+  padding-top: 2.4mm;
 }
 
 .step-num {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 8.2pt;
-  font-weight: 600;
-  color: var(--navy-accent);
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--navy);
   margin-bottom: 1.2mm;
 }
 
-.step-block h2 {
-  font-family: var(--font-display);
-  font-size: 12pt;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 1.4mm;
-}
-
 .step-block p {
-  font-size: 9.2pt;
+  font-size: 9pt;
   line-height: 1.42;
   color: var(--ink-body);
 }
 
-/* Page 2: Word Citation Trace Strip */
-.trace-panel {
-  background: var(--surface);
-  border: 0.75pt solid var(--rule);
-  border-left: 3pt solid var(--navy);
-  border-radius: 4px;
-  padding: 4.5mm 5.5mm;
-}
-
-.trace-panel h2 {
-  font-family: var(--font-display);
-  font-size: 11.5pt;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 2.8mm;
-}
-
-.chain-row {
+/* Page 2: Exported Word Traceability Plates */
+.word-trace-stack {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 2.4mm;
-  margin-bottom: 2.8mm;
 }
 
-.chain-pill {
-  display: inline-block;
-  padding: 1.4mm 3mm;
+.word-plate {
+  border: 0.85pt solid var(--navy-border);
+  border-radius: 5px;
   background: var(--paper);
-  border: 0.75pt solid var(--navy-border);
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 8.6pt;
+  overflow: hidden;
+}
+
+.word-plate-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4mm 3.4mm;
+  background: var(--surface);
+  border-bottom: 0.6pt solid var(--rule);
+  font-size: 8.2pt;
+}
+
+.word-plate-tag {
   font-weight: 600;
   color: var(--navy);
 }
 
-.chain-sep {
-  color: var(--ink-muted);
-  font-size: 10pt;
-  font-weight: 600;
+.word-plate-hint {
+  font-family: var(--font-mono);
+  font-size: 7.9pt;
+  color: var(--slate-mid);
 }
 
-.trace-panel p {
-  font-size: 9.3pt;
-  line-height: 1.46;
-  color: var(--ink-body);
+.word-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-/* Page 3: Escalation Columns & Quiet Reconciliation */
-.triage-row {
+.word-trace-stack .plate-caption {
+  margin-top: 0;
+}
+
+/* Page 3: Month-End Safety Action Comparison */
+.safety-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 5.5mm;
 }
 
-.triage-col {
-  border-top: 1.5pt solid var(--rule);
-  padding-top: 3mm;
+.safety-card {
+  background: var(--surface);
+  border: 0.75pt solid var(--rule);
+  border-top: 2pt solid var(--navy);
+  border-radius: 4px;
+  padding: 3.8mm 4.5mm;
 }
 
-.triage-col.sev-high-col { border-top-color: var(--danger-ink); }
-.triage-col.sev-med-col { border-top-color: var(--warn-ink); }
-.triage-col.sev-info-col { border-top-color: var(--navy); }
+.safety-card.is-overdue {
+  border-top-color: var(--danger-ink);
+  background: #fffafa;
+}
 
-.triage-meta {
+.safety-meta {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 2mm;
-  margin-bottom: 2mm;
+  margin-bottom: 1.4mm;
 }
 
-.sev-pill {
-  display: inline-block;
-  padding: 0.6mm 2.2mm;
-  border-radius: 3px;
-  font-size: 7.8pt;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.sev-high { background: var(--danger-bg); color: var(--danger-ink); border: 0.5pt solid var(--danger-border); }
-.sev-med { background: var(--warn-bg); color: var(--warn-ink); border: 0.5pt solid var(--warn-border); }
-.sev-info { background: var(--navy-soft); color: var(--navy-accent); border: 0.5pt solid var(--navy-border); }
-
-.triage-owner {
-  font-size: 8.6pt;
-  font-weight: 600;
+.safety-meta h2 {
+  font-family: var(--font-display);
+  font-size: 11.2pt;
+  font-weight: 700;
   color: var(--ink);
 }
 
-.triage-col p {
+.status-pill {
+  display: inline-block;
+  padding: 0.5mm 2.2mm;
+  border-radius: 3px;
+  font-size: 7.6pt;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.status-closed {
+  background: var(--navy-soft);
+  color: var(--navy);
+  border: 0.5pt solid var(--navy-border);
+}
+
+.status-action {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border: 0.5pt solid var(--danger-border);
+}
+
+.safety-dates {
+  font-family: var(--font-mono);
+  font-size: 8.2pt;
+  color: var(--navy);
+  margin-bottom: 1.6mm;
+}
+
+.safety-card.is-overdue .safety-dates {
+  color: var(--danger-ink);
+  font-weight: 600;
+}
+
+.safety-card p:last-child {
   font-size: 9.2pt;
   line-height: 1.44;
   color: var(--ink-body);
-}
-
-.reconcile-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5mm;
-  padding: 3.5mm 4.5mm;
-  background: var(--surface);
-  border: 0.75pt solid var(--rule);
-  border-radius: 4px;
-}
-
-.reconcile-bar strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 11pt;
-  color: var(--ink);
-  margin-bottom: 0.8mm;
-}
-
-.reconcile-bar span {
-  display: block;
-  font-size: 8.4pt;
-  color: var(--ink-muted);
 }
 
 /* Page 4: Visual Benchmark Bars */
@@ -460,6 +494,7 @@ footer.folio .page-num {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 4mm;
 }
 
 .bench-head h2 {
@@ -506,9 +541,8 @@ footer.folio .page-num {
   border-radius: 3px;
 }
 
-.bar-pass { background: var(--pass-ink); }
-.bar-warn { background: var(--warn-ink); }
-.bar-gap { background: var(--danger-ink); }
+.bar-rules { background: var(--navy); }
+.bar-model { background: var(--slate-bar); }
 
 .bar-val {
   font-family: var(--font-mono);
@@ -518,17 +552,16 @@ footer.folio .page-num {
   white-space: nowrap;
 }
 
-.val-pass { color: var(--pass-ink); }
-.val-warn { color: var(--warn-ink); }
-.val-gap { color: var(--danger-ink); }
+.val-rules { color: var(--navy); }
+.val-model { color: var(--ink-muted); }
 
 .bench-note {
-  font-size: 8.6pt;
-  line-height: 1.45;
+  font-size: 8.8pt;
+  line-height: 1.46;
   color: var(--ink-muted);
 }
 
-/* Page 4: Two Failure Spotlights */
+/* Page 4: Two Observed Model Failure Spotlights */
 .spotlight-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -538,9 +571,13 @@ footer.folio .page-num {
 .spotlight-card {
   background: var(--surface);
   border: 0.75pt solid var(--rule);
-  border-top: 2pt solid var(--danger-ink);
+  border-top: 2pt solid var(--slate-mid);
   border-radius: 4px;
-  padding: 4mm 4.5mm;
+  padding: 3.8mm 4.5mm;
+}
+
+.spotlight-card.is-leak {
+  border-top-color: var(--danger-ink);
 }
 
 .spotlight-card h3 {
@@ -554,8 +591,12 @@ footer.folio .page-num {
 .spotlight-card .case-code {
   font-family: var(--font-mono);
   font-size: 9pt;
+  color: var(--navy);
+  margin-right: 1.8mm;
+}
+
+.spotlight-card.is-leak .case-code {
   color: var(--danger-ink);
-  margin-right: 1.5mm;
 }
 
 .spotlight-card p {

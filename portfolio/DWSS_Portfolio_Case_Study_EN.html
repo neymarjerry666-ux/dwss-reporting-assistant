@@ -10,48 +10,54 @@
 <main>
 
 <!-- PAGE 1: 10-SECOND OVERVIEW -->
-<section class="sheet sheet-cover" aria-label="Page 1: Project overview and live workspace">
+<section class="sheet sheet-cover" aria-label="Page 1: Project overview, personal contribution, and live workspace">
   <article class="page">
-    <header class="masthead">
-      <span class="doc-title">DWSS Reporting Assistant</span>
-      <span class="doc-author">HUANG Jianrui / Digital Engineering</span>
-    </header>
+    <div class="page-top">
+      <header class="masthead">
+        <span class="doc-title">DWSS Reporting Assistant</span>
+        <span class="doc-author">HUANG Jianrui / Digital Engineering</span>
+      </header>
 
-    <section class="page-intro">
-      <h1>Audit-ready monthly site reports for Hong Kong public works</h1>
-      <p class="lead">Turns site inspections, diaries, and safety logs into a verified monthly report. Locks the cutoff date, blocks unpublished WIP, and links every claim back to its source.</p>
-      <p class="context-line">HK DEVB TC(W) 2/2023 &amp; 3/2026 | DWSS v1.2 concepts | Synthetic Oct 2026 data</p>
+      <section class="page-intro">
+        <h1>Traceable monthly reporting for Hong Kong public works</h1>
+        <p class="lead">Which site records support a monthly report at the reporting cutoff? This prototype applies Digital Works Supervision System (DWSS) concepts to inspections, site diaries, and safety findings on a fictional Hong Kong project.</p>
+      </section>
+    </div>
+
+    <section class="role-strip" aria-label="Personal contribution">
+      <h2>My contribution</h2>
+      <p>I led prototype development in an HKU group project, then independently extended it into this portfolio build—defining the data model, cutoff and seven QA rules, the Power BI dashboard, and the 26-task evaluation.</p>
     </section>
 
     <figure>
       <div class="hero-frame hero-workspace">
-        <img src="../evidence/p4/ui-workspace-hero.png" alt="DWSS Reporting Workspace showing cutoff KPI strip, source register, and rule-based query panel">
+        <img src="../evidence/p4/ui-workspace-hero.png" alt="DWSS Reporting Workspace showing October 2026 cutoff KPIs, Published source register, and rule-based query panel">
       </div>
-      <figcaption class="plate-caption">Offline browser workspace: cutoff KPIs on top, eligible Published records on the left, rule-based queries on the right.</figcaption>
+      <figcaption class="plate-caption">October 2026 baseline with 81 synthetic records: three unpublished WIP entries stay inspectable in the register without entering monthly totals.</figcaption>
     </figure>
 
-    <section class="impact-row" aria-label="Key verified outcomes">
+    <section class="impact-row" aria-label="Key prototype metrics">
       <div class="impact-item">
-        <div class="impact-num is-pass">26/26 vs 15/26</div>
-        <p class="impact-label">Rule accuracy on 26 blind tasks versus 57.7% for an external LLM.</p>
+        <div class="impact-num">78 of 81</div>
+        <p class="impact-label">Records eligible at month-end; 3 WIP excluded.</p>
       </div>
       <div class="impact-item">
-        <div class="impact-num is-pass">0 WIP leaks</div>
-        <p class="impact-label">Unpublished records stay inspectable without entering formal totals.</p>
+        <div class="impact-num">7 QA rules</div>
+        <p class="impact-label">Automated cutoff, WIP, and safety checks feeding Power BI.</p>
       </div>
       <div class="impact-item">
-        <div class="impact-num">237 → 78</div>
-        <p class="impact-label">Clickable Word citations linked to 78 source bookmarks in Annex B.</p>
+        <div class="impact-num">237 citations</div>
+        <p class="impact-label">Clickable Word links across 78 Annex B source bookmarks.</p>
       </div>
     </section>
 
     <section class="demo-strip">
       <div>
-        <h2>Try the live prototype</h2>
-        <p>Runs locally in any browser with no API key. Inspect records, test edits, and export a bookmarked Word report.</p>
+        <h2>Try the prototype</h2>
+        <p>Open the baseline dataset, inspect excluded records, and try editing a draft claim. No API key is required.</p>
         <div class="link-stack">
-          <span>Demo: <a href="https://neymarjerry666-ux.github.io/dwss-reporting-assistant/">neymarjerry666-ux.github.io/dwss-reporting-assistant</a></span>
-          <span>Code: <a href="https://github.com/neymarjerry666-ux/dwss-reporting-assistant">github.com/neymarjerry666-ux/dwss-reporting-assistant</a></span>
+          <span>Live demo: <a href="https://neymarjerry666-ux.github.io/dwss-reporting-assistant/">neymarjerry666-ux.github.io/dwss-reporting-assistant</a></span>
+          <span>Source code: <a href="https://github.com/neymarjerry666-ux/dwss-reporting-assistant">github.com/neymarjerry666-ux/dwss-reporting-assistant</a></span>
         </div>
       </div>
       <div class="qr-box">
@@ -61,128 +67,123 @@
     </section>
 
     <footer class="folio">
-      <span>135 automated tests | Independent Python and SQLite reconciliation | 16/16 Word OOXML checks</span>
+      <span>Design reference: HK DEVB DWSS v1.2 concepts · Synthetic October 2026 dataset</span>
       <span class="page-num">01 / 04</span>
     </footer>
   </article>
 </section>
 
 <!-- PAGE 2: REVIEW WORKFLOW & WORD TRACEABILITY -->
-<section class="sheet" aria-label="Page 2: Review workflow and Word citation traceability">
+<section class="sheet" aria-label="Page 2: Claim edit review and Word source traceability">
   <article class="page">
-    <header class="masthead">
-      <span class="doc-title">DWSS Reporting Assistant</span>
-      <span class="doc-author">HUANG Jianrui / Digital Engineering</span>
-    </header>
+    <div class="page-top">
+      <header class="masthead">
+        <span class="doc-title">DWSS Reporting Assistant</span>
+        <span class="doc-author">HUANG Jianrui / Digital Engineering</span>
+      </header>
 
-    <section class="page-intro">
-      <h1>How the review workflow catches errors</h1>
-      <p class="lead">Late approvals and unreviewed text edits distort monthly counts. Three controls keep every published sentence tied to verified site data.</p>
-    </section>
+      <section class="page-intro">
+        <h1>From an edited claim to its source record</h1>
+        <p class="lead">A wording change resets review status. Before confirmation, the reviewer must check the revised statement against its linked source records.</p>
+      </section>
+    </div>
 
     <section class="steps-row" aria-label="Three-stage review workflow">
       <div class="step-block">
-        <span class="step-num">Step 01</span>
-        <h2>Freeze the cutoff</h2>
-        <p>Seven QA checks run on import. Only Published records approved by cutoff enter the monthly snapshot.</p>
+        <span class="step-num">01 · Apply the cutoff</span>
+        <p>Include only published records for the reporting period approved by the cutoff.</p>
       </div>
       <div class="step-block">
-        <span class="step-num">Step 02</span>
-        <h2>Review every claim</h2>
-        <p>Claims begin unchecked. Any wording change resets approval and displays a word-level revision diff.</p>
+        <span class="step-num">02 · Review the edit</span>
+        <p>Compare original and revised text. Recheck linked evidence after every edit.</p>
       </div>
       <div class="step-block">
-        <span class="step-num">Step 03</span>
-        <h2>Lock and export</h2>
-        <p>Confirmation freezes the snapshot with a SHA-256 hash and builds a bookmarked Word report.</p>
+        <span class="step-num">03 · Confirm and export</span>
+        <p>Save a fixed snapshot and export a Word report linked to its source annex.</p>
       </div>
     </section>
 
     <figure>
       <div class="hero-frame hero-diff">
-        <img src="../evidence/p4/ui-review-diff.png" alt="Claim C09 revision diff highlighting word-level edits for safety finding SAFE-003">
+        <img src="../evidence/p4/ui-review-diff.png" alt="Browser review card showing Claim C09 edited wording, Edited badge, Mark C09 verified button, and word-level diff">
       </div>
-      <figcaption class="plate-caption">Claim C09 after a human edit: status switches to Edited and blocks confirmation until the reviewer checks the revised wording against linked sources.</figcaption>
+      <figcaption class="plate-caption"><strong>A · Browser review.</strong> The edit clarifies that SAFE-003 closed five calendar days late; Claim C09 returns to Edited until rechecked.</figcaption>
     </figure>
 
-    <section class="trace-panel">
-      <h2>One-click traceability inside the exported Word report</h2>
-      <div class="chain-row" aria-label="Citation jump chain from Claim C09 to Annex B">
-        <span class="chain-pill">Claim C09</span>
-        <span class="chain-sep">→</span>
-        <span class="chain-pill">[SAFE-003]</span>
-        <span class="chain-sep">→</span>
-        <span class="chain-pill">bookmark src_74</span>
-        <span class="chain-sep">→</span>
-        <span class="chain-pill">Annex B source row</span>
+    <section class="word-trace-stack" aria-label="Exported Word citation traceability from Claim C09 to Annex B">
+      <div class="word-plate">
+        <div class="word-plate-bar">
+          <span class="word-plate-tag">B · Exported Word body (demo.docx)</span>
+          <span class="word-plate-hint">Follow [SAFE-003] hyperlink ↓</span>
+        </div>
+        <img src="../evidence/p4/word-c09-body.png" alt="Exported Word report paragraph C09 showing SAFE-003 closed 5 calendar days past deadline and clickable citation links">
       </div>
-      <p>SAFE-003 was due on 12 October 2026 and closed on 17 October, five calendar days late. Automated OOXML checks verified all 237 links across 78 bookmarks (16/16 checks), and click-through jump navigation was manually checked in Microsoft Word on macOS.</p>
+      <div class="word-plate">
+        <div class="word-plate-bar">
+          <span class="word-plate-tag">C · Exported Word Annex B — target source entry</span>
+          <span class="word-plate-hint">due_date 2026-10-12 · closed_date 2026-10-17</span>
+        </div>
+        <img src="../evidence/p4/word-safe003-annex.png" alt="Exported Word Annex B source entry for SAFE-003 displaying due date 2026-10-12 and closed date 2026-10-17">
+      </div>
+      <p class="plate-caption"><strong>B &amp; C · Exported Word traceability.</strong> Clicking <span class="mono">[SAFE-003]</span> in C09 (one of seven linked safety citations) jumps directly to its Annex B source entry.</p>
+    </section>
+
+    <section class="verify-strip" aria-label="Verification scope">
+      <h2>Verification scope</h2>
+      <p>An automated reviewer confirmed the saved sample. I spot-checked the C09 link in Microsoft Word for macOS. The export passed 16 automated structural and consistency checks against the saved session.</p>
     </section>
 
     <footer class="folio">
-      <span>Confirmed sample: 11 claims, 237 internal citations, 78 source bookmarks, SHA-256 locked</span>
+      <span>SHA-256 identifies the confirmed snapshot. Reviewer identity and legal sign-off remain outside the prototype.</span>
       <span class="page-num">02 / 04</span>
     </footer>
   </article>
 </section>
 
-<!-- PAGE 3: EXECUTIVE POWER BI DASHBOARD -->
-<section class="sheet" aria-label="Page 3: Power BI Desktop dashboard and exception triage">
+<!-- PAGE 3: POWER BI DASHBOARD & SAFETY FOLLOW-UP -->
+<section class="sheet" aria-label="Page 3: Power BI Desktop dashboard and month-end safety follow-up">
   <article class="page">
-    <header class="masthead">
-      <span class="doc-title">DWSS Reporting Assistant</span>
-      <span class="doc-author">HUANG Jianrui / Digital Engineering</span>
-    </header>
+    <div class="page-top">
+      <header class="masthead">
+        <span class="doc-title">DWSS Reporting Assistant</span>
+        <span class="doc-author">HUANG Jianrui / Digital Engineering</span>
+      </header>
 
-    <section class="page-intro">
-      <h1>Executive Power BI dashboard and triage</h1>
-      <p class="lead">Four reconciled CSV exports feed Power BI Desktop directly for monthly progress, safety exceptions, and data quality triage.</p>
-    </section>
+      <section class="page-intro">
+        <h1>Which safety findings still need action at month-end?</h1>
+        <p class="lead">At the 31 October cutoff, SAFE-007 still needed follow-up. SAFE-003 had closed late and was already complete.</p>
+      </section>
+    </div>
 
     <figure>
       <div class="hero-frame hero-bi">
-        <img src="../evidence/p2/powerbi-dashboard.png" alt="Full-width 16:9 Power BI Desktop monthly progress and data quality dashboard">
+        <img src="../evidence/p2/powerbi-dashboard.png" alt="Full-width 16:9 Power BI Desktop monthly progress and data quality dashboard showing SAFE-003 closed 5 days late, SAFE-007 3 days overdue, and 3 WIP flags">
       </div>
-      <figcaption class="plate-caption">Power BI Desktop 16:9 capture (cutoff 31 Oct 2026). All six DAX cards, safety exceptions (SAFE-003 late 5d; SAFE-007 open 3d), and WIP flags matched Python and SQLite in full and slicer views.</figcaption>
+      <figcaption class="plate-caption">Power BI Desktop dashboard built from four CSV exports (cutoff 31 Oct 2026). The baseline includes 78 of 81 records; three unpublished records appear in the quality register and stay outside formal totals.</figcaption>
     </figure>
 
-    <section class="triage-row" aria-label="Three-tier escalation ownership">
-      <div class="triage-col sev-high-col">
-        <div class="triage-meta">
-          <span class="sev-pill sev-high">High</span>
-          <span class="triage-owner">DE / Site Agent</span>
+    <section class="safety-grid" aria-label="Month-end status of the two safety exceptions">
+      <div class="safety-card is-closed">
+        <div class="safety-meta">
+          <h2>SAFE-003 · Closed late</h2>
+          <span class="status-pill status-closed">Complete</span>
         </div>
-        <p>Invalid fields, duplicate IDs, broken reinspection chains, and late approvals. Escalate disputed totals to the PM before issue.</p>
+        <p class="safety-dates">Due 12 Oct · Closed 17 Oct (5 days late)</p>
+        <p>Record the five-day delay in closure history. Rectification is already verified before cutoff; no further site action is required.</p>
       </div>
-      <div class="triage-col sev-med-col">
-        <div class="triage-meta">
-          <span class="sev-pill sev-med">Medium</span>
-          <span class="triage-owner">Site Agent</span>
+      <div class="safety-card is-overdue">
+        <div class="safety-meta">
+          <h2>SAFE-007 · Open and overdue</h2>
+          <span class="status-pill status-action">Action required</span>
         </div>
-        <p>Unpublished WIP and out-of-period entries. Kept visible in the quality register and excluded from monthly totals.</p>
-      </div>
-      <div class="triage-col sev-info-col">
-        <div class="triage-meta">
-          <span class="sev-pill sev-info">Info</span>
-          <span class="triage-owner">Safety Officer</span>
-        </div>
-        <p>Safety closures recorded after cutoff. Month-end status stays open so overdue risk remains clear to management.</p>
+        <p class="safety-dates">Due 28 Oct · Open on 31 Oct (3 days overdue)</p>
+        <p>Flag the three-day overdue barrier defect for immediate follow-up with the safety officer before the next monthly cycle.</p>
       </div>
     </section>
 
-    <section class="reconcile-bar" aria-label="Reconciled dataset summary">
-      <div>
-        <strong>78 / 81 (96.30%)</strong>
-        <span>Baseline eligible records · 0.23d mean lag</span>
-      </div>
-      <div>
-        <strong>12 / 16 (75.00%)</strong>
-        <span>Alternate stress batch · 3.21d mean lag</span>
-      </div>
-      <div>
-        <strong>0 discrepancies</strong>
-        <span>Byte-for-byte CSV and DAX reconciliation</span>
-      </div>
+    <section class="verify-strip" aria-label="CSV and DAX reconciliation scope">
+      <h2>Reconciliation</h2>
+      <p>The four saved baseline CSV files matched independently generated exports byte for byte. All six Power BI DAX measures matched reference Python and SQLite calculations for both the full dataset and the Road widening slicer.</p>
     </section>
 
     <footer class="folio">
@@ -192,104 +193,106 @@
   </article>
 </section>
 
-<!-- PAGE 4: EMPIRICAL BENCHMARK & MY ROLE -->
-<section class="sheet" aria-label="Page 4: Deterministic rules vs external LLM benchmark and project scope">
+<!-- PAGE 4: EMPIRICAL BENCHMARK & SCOPE -->
+<section class="sheet" aria-label="Page 4: Testing monthly reporting rules on 26 synthetic tasks">
   <article class="page">
-    <header class="masthead">
-      <span class="doc-title">DWSS Reporting Assistant</span>
-      <span class="doc-author">HUANG Jianrui / Digital Engineering</span>
-    </header>
+    <div class="page-top">
+      <header class="masthead">
+        <span class="doc-title">DWSS Reporting Assistant</span>
+        <span class="doc-author">HUANG Jianrui / Digital Engineering</span>
+      </header>
 
-    <section class="page-intro">
-      <h1>Why deterministic rules beat raw AI</h1>
-      <p class="lead">26 blind reporting tasks comparing DWSS rules against <span class="mono">gemini/gemini-3.5-flash-lite</span> (temp 0, JSON mode).</p>
-    </section>
+      <section class="page-intro">
+        <h1>Testing monthly reporting rules on 26 synthetic tasks</h1>
+        <p class="lead">I compared the rule-based workflow with one external model on 26 tasks using synthetic project records. A full pass required the expected answer, the specified output format, and the exact set of source IDs.</p>
+      </section>
+    </div>
 
     <section class="bench-stack" aria-label="Empirical benchmark comparison bars">
       <div class="bench-row">
         <div class="bench-head">
-          <h2>All checks passed</h2>
-          <span class="bench-sub">Exact answer, schema contract, and complete source IDs</span>
+          <h2>Tasks passing all checks</h2>
+          <span class="bench-sub">Expected answer, output format, and exact source IDs</span>
         </div>
         <div class="bar-pair">
           <div class="bar-line">
             <span class="bar-who">DWSS rules</span>
-            <span class="bar-track"><span class="bar-fill bar-pass" style="width:100%"></span></span>
-            <span class="bar-val val-pass">26/26 (100%)</span>
+            <span class="bar-track"><span class="bar-fill bar-rules" style="width:100%"></span></span>
+            <span class="bar-val val-rules">26/26 (100%)</span>
           </div>
           <div class="bar-line">
-            <span class="bar-who">External LLM</span>
-            <span class="bar-track"><span class="bar-fill bar-warn" style="width:57.7%"></span></span>
-            <span class="bar-val val-warn">15/26 (57.7%)</span>
+            <span class="bar-who">External model</span>
+            <span class="bar-track"><span class="bar-fill bar-model" style="width:57.7%"></span></span>
+            <span class="bar-val val-model">15/26 (57.7%)</span>
           </div>
         </div>
       </div>
 
       <div class="bench-row">
         <div class="bench-head">
-          <h2>Exact numeric accuracy</h2>
+          <h2>Numeric tasks passing exact checks</h2>
           <span class="bench-sub">Counts, pass fractions, and late or overdue calendar days</span>
         </div>
         <div class="bar-pair">
           <div class="bar-line">
             <span class="bar-who">DWSS rules</span>
-            <span class="bar-track"><span class="bar-fill bar-pass" style="width:100%"></span></span>
-            <span class="bar-val val-pass">15/15 (100%)</span>
+            <span class="bar-track"><span class="bar-fill bar-rules" style="width:100%"></span></span>
+            <span class="bar-val val-rules">15/15 (100%)</span>
           </div>
           <div class="bar-line">
-            <span class="bar-who">External LLM</span>
-            <span class="bar-track"><span class="bar-fill bar-gap" style="width:40%"></span></span>
-            <span class="bar-val val-gap">6/15 (40.0%)</span>
+            <span class="bar-who">External model</span>
+            <span class="bar-track"><span class="bar-fill bar-model" style="width:40%"></span></span>
+            <span class="bar-val val-model">6/15 (40.0%)</span>
           </div>
         </div>
       </div>
 
       <div class="bench-row">
         <div class="bench-head">
-          <h2>Zero unpublished WIP leakage</h2>
-          <span class="bench-sub">Keeping WIP and post-cutoff records out of formal answers</span>
+          <h2>Tasks with no detected WIP or post-cutoff leakage</h2>
+          <span class="bench-sub">Excluded IDs and known WIP phrases kept out</span>
         </div>
         <div class="bar-pair">
           <div class="bar-line">
             <span class="bar-who">DWSS rules</span>
-            <span class="bar-track"><span class="bar-fill bar-pass" style="width:100%"></span></span>
-            <span class="bar-val val-pass">26/26 (100%)</span>
+            <span class="bar-track"><span class="bar-fill bar-rules" style="width:100%"></span></span>
+            <span class="bar-val val-rules">26/26 (100%)</span>
           </div>
           <div class="bar-line">
-            <span class="bar-who">External LLM</span>
-            <span class="bar-track"><span class="bar-fill bar-gap" style="width:88.5%"></span></span>
-            <span class="bar-val val-gap">23/26 (88.5%)</span>
+            <span class="bar-who">External model</span>
+            <span class="bar-track"><span class="bar-fill bar-model" style="width:88.5%"></span></span>
+            <span class="bar-val val-model">23/26 (88.5%)</span>
           </div>
         </div>
       </div>
 
-      <p class="bench-note">Also scored: LLM citation precision 96.9% (154/159, recall 100%), abstention 4/4, and review gate catch rate 1/1 (4/4 on seeded DWSS drafts).</p>
+      <p class="bench-note">Across the 11 failed model tasks, 3 failed output format checks only (P06, P11, P12), while 8 had substantive count, cutoff-logic, or unpublished-record errors (including P01, P13, P14, and P25).</p>
     </section>
 
-    <section class="spotlight-grid" aria-label="Two observed external LLM failure cases">
-      <div class="spotlight-card">
-        <h3><span class="case-code">P14</span>Unpublished WIP leaked into report</h3>
-        <p>Included <span class="mono">RISC-WIP-001</span> and <span class="mono">RISC-WIP-002</span> in a formal list. DWSS excluded both automatically at the cutoff gate.</p>
+    <section class="spotlight-grid" aria-label="Two observed external model failure cases">
+      <div class="spotlight-card is-format">
+        <h3><span class="case-code">P11</span>Correct day counts, wrong format</h3>
+        <p>On an alternate test set, the model returned the right 3- and 5-day late closures in prose. The task required structured fields, so the response failed the format check.</p>
       </div>
-      <div class="spotlight-card">
-        <h3><span class="case-code">P25</span>Flawed draft caught before export</h3>
-        <p>Miscounted two inspection ratios (3/4, 4/5 instead of 2/4, 3/5) with a contradiction. DWSS blocked export.</p>
+      <div class="spotlight-card is-leak">
+        <h3><span class="case-code">P14</span>Unpublished records included</h3>
+        <p>The model listed two unpublished inspection records (<span class="mono">RISC-WIP-001</span>, <span class="mono">RISC-WIP-002</span>). Neither qualified for the monthly report; the rule-based workflow returned an empty list.</p>
       </div>
     </section>
 
     <section class="closing-grid">
       <div class="closing-col">
-        <h2>My role</h2>
-        <p>Defined the DWSS schema, cutoff and seven QA rules, Power BI model and DAX, and blind benchmark. Used AI coding tools under human spec and verified all logic with 135 automated tests and Python/SQLite checks.</p>
+        <h2>What the test establishes</h2>
+        <p>The rules passed all 26 tasks in this test set, while some model responses failed on format alone. The comparison covers one model run and cannot establish performance on other projects or models.</p>
       </div>
       <div class="closing-col">
-        <h2>Scope and limits</h2>
-        <p>Synthetic Oct 2026 data only. Uses rules and templates with no live model, production DWSS API, or formal certification. SHA-256 flags post-export edits but does not replace human review or legal sign-off.</p>
+        <h2>Scope and verification</h2>
+        <p>I used AI coding tools and checked the implementation with 135 automated tests plus separate Python and SQLite calculations. The browser runs rules and templates on synthetic data, with no live model or production DWSS connection.</p>
       </div>
     </section>
 
     <footer class="folio">
-      <span>26-case blind benchmark (DWSS vs Gemini) | Independent verification | Synthetic data only</span>
+      <span>External run: <span class="mono">gemini/gemini-3.5-flash-lite</span> · temp 0 · JSON mode · 11 Dec 2026 · <a class="folio-link" href="https://github.com/neymarjerry666-ux/dwss-reporting-assistant/blob/main/eval/EVAL_REPORT.md">Scoring and case log</a></span>
       <span class="page-num">04 / 04</span>
     </footer>
   </article>
