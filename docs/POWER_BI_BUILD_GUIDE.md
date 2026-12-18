@@ -1,6 +1,6 @@
 # Build a monthly progress and data quality dashboard
 
-Use Power BI Desktop with one synthetic export at a time. The browser exports and reference totals were checked independently. **TBD / pending actual run** applies to Desktop refresh, DAX execution and the dashboard image.
+Use Power BI Desktop with one synthetic export at a time. The browser exports, independent CSV/SQLite totals, Power BI Desktop refresh, and DAX measures (full dataset and `Road widening` slicer) have been verified and reconciled. See the completed [16:9 Power BI Desktop capture](../evidence/p2/powerbi-dashboard.png).
 
 ## 1 · Load one reporting period
 

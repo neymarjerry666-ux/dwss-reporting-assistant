@@ -4,7 +4,7 @@ A static, local-first prototype for reviewing monthly construction reports. It a
 
 [Two-page case study (PDF)](evidence/p4/DWSS_Portfolio_Case_Study_EN.pdf) · [Print source](portfolio/DWSS_Portfolio_Case_Study_EN.html) · [Executive brief](docs/ONE_PAGE_EXECUTIVE_BRIEF.md)
 
-**Live demo** — TBD / pending publication and QR verification.
+**Live demo** — [neymarjerry666-ux.github.io/dwss-reporting-assistant](https://neymarjerry666-ux.github.io/dwss-reporting-assistant/) (GitHub Pages verified; scannable QR included in the two-page case study PDF).
 
 ## Workflow
 
@@ -62,4 +62,4 @@ Use this directory as the repository root. In Settings → Pages, select GitHub 
 
 The schema adapts selected DWSS v1.2 concepts. The browser has no official interface, production integration or live model. The optional [API collector](eval/README.md#optional-api-collection) runs separately. The saved sample uses an automated reviewer. Confirmation records a self-reported acknowledgement. A fingerprint cannot verify identity or replace professional judgement or a legal signature.
 
-External model results, Power BI Desktop validation and Word desktop navigation remain pending. Historical test fixtures retain their original integrity markers.
+Completed post-release checks include a 26-case blind external model benchmark ([`gemini/gemini-3.5-flash-lite`](eval/EVAL_REPORT.md): 15/26 vs. DWSS 26/26), Power BI Desktop refresh and DAX reconciliation ([16:9 dashboard capture](evidence/p2/powerbi-dashboard.png)), and manual bookmark click-through verification in Microsoft Word on macOS (desktop screenshot not attached). Historical test fixtures retain their original integrity markers.

@@ -1,6 +1,6 @@
 # Verification summary
 
-Local checks on 3 December 2026 used synthetic construction records for the month ending 31 October 2026. Run `npm run verify` from the project root to reproduce the automated checks offline.
+Local automated checks on 3 December 2026 (re-verified through 18 December 2026) used synthetic construction records for the month ending 31 October 2026. Run `npm run verify` from the project root to reproduce the automated checks offline.
 
 ## Tests and benchmark
 
@@ -31,9 +31,10 @@ The static site check found 31 relative references to 17 distinct targets across
 
 A separate check of the [case study](../evidence/p4/DWSS_Portfolio_Case_Study_EN.pdf) confirmed two portrait A4 pages and no prohibited terms in extracted text or metadata. Both rendered pages were inspected for clipping. [Page 1](../evidence/p4/print-1.png) · [Page 2](../evidence/p4/print-2.png)
 
-## Pending checks
+## Post-release and manual verification
 
-- Refresh the model in Power BI Desktop, check the DAX results against the CSVs and capture the dashboard.
-- Follow a citation in desktop Word and capture the destination.
-- Publish the demo and verify the URL and printed QR code.
-- Collect and score actual external model responses using the [benchmark protocol](../eval/README.md). No external model scores are available.
+- **Live deployment and QR** — GitHub Pages (`https://neymarjerry666-ux.github.io/dwss-reporting-assistant/`) passed Actions verification and deployment; both the live URL and the vector QR printed in Page 1 of the case study PDF were checked.
+- **Desktop Word navigation** — Manual click-through from Claim `C09` `[SAFE-003]` to its Annex B source entry was verified in Microsoft Word on macOS (desktop screenshot not attached).
+- **Power BI Desktop validation** — The model was refreshed in Power BI Desktop against the four reconciled baseline CSVs and checked in both full-dataset and `Road widening` slicer states (`78/81` eligible, `96.30%`, `92.11%` RISC first-pass, `1` unresolved rejection, `1` late closure, `0.23` mean approval lag, `31` diary entries, `3` Medium WIP flags). The final 16:9 capture is archived at [powerbi-dashboard.png](../evidence/p2/powerbi-dashboard.png) and embedded in Page 2 of the case study PDF.
+- **External LLM benchmark** — Scored 26 blind tasks against `gemini/gemini-3.5-flash-lite` (`temperature = 0`, JSON mode, `2026-12-11T18:43:18Z`): `15/26 (57.7%)` overall, `6/15 (40.0%)` numeric accuracy, `154/159 (96.9%)` citation precision (`100.0%` recall), `23/26 (88.5%)` zero-leakage, `4/4 (100.0%)` abstention, and `1/1 (100.0%)` verification gate catch rate. See the [benchmark report](../eval/EVAL_REPORT.md).
+- **Scope boundaries** — Synthetic demonstration records only; no production DWSS API integration, authenticated reviewer identity, formal certification, or legal sign-off is claimed.

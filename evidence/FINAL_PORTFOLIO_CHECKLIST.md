@@ -2,6 +2,8 @@
 
 2026-12-03（香港时间） · DWSS-2.0 · 全部使用虚构工程记录
 
+> **后续状态注记（2026-12-18）**：本文档保留为 2026-12-03 发布前本地验收历史留痕。文末列出的 3 项手动事项（`gemini/gemini-3.5-flash-lite` 26 题盲测、Power BI Desktop 16∶9 看板对账与嵌图、GitHub Pages 上线与 macOS Word 书签抽检）均已完成并归档，最新验收状态见 [README.md](../README.md)、[VERIFICATION_SUMMARY.md](../docs/VERIFICATION_SUMMARY.md) 及 [P4 作品集记录](p4/summary.md)。
+
 **本地验收通过，尚未上线。** 当前独立仓库位于 `main`，尚无提交或远端。GitHub Actions、线上 HTTPS 地址和二维码均待验证。外部模型结果仍为 **Pending actual LLM run**。
 
 ## 自动验收
