@@ -1,6 +1,6 @@
 @page {
   size: A4;
-  margin: 11mm 12mm;
+  margin: 12mm;
 }
 
 * {
@@ -26,7 +26,7 @@
   --navy-soft: #edf2f8;
   --navy-border: #c5d3e6;
 
-  /* Strictly reserved for pass-related status pills & 100% pass metrics */
+  /* Strictly reserved for 100% pass metrics and verified bars */
   --pass-ink: #166534;
   --pass-bg: #ecfdf5;
   --pass-border: #bbf7d0;
@@ -44,7 +44,7 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink-body);
-  font: 8.7pt/1.42 var(--font-sans);
+  font: 10pt/1.48 var(--font-sans);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
@@ -52,22 +52,18 @@ body {
 .sheet {
   width: 210mm;
   height: 297mm;
-  margin: 7mm auto;
-  padding: 11mm 12mm;
+  margin: 8mm auto;
+  padding: 12mm;
   background: var(--paper);
   box-shadow: 0 3mm 12mm rgba(15, 23, 42, 0.14);
   overflow: hidden;
 }
 
 article.page {
-  height: 275mm;
+  height: 273mm;
   display: flex;
   flex-direction: column;
-  gap: 3.4mm;
-}
-
-.sheet-p1 article.page {
-  gap: 4.5mm;
+  justify-content: space-between;
 }
 
 article.page > * {
@@ -85,45 +81,38 @@ a {
 
 code, .mono {
   font-family: var(--font-mono);
-  font-size: 7.7pt;
+  font-size: 8.6pt;
 }
 
-/* Masthead & Footer */
+/* Masthead & Folio */
 header.masthead {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding-bottom: 2mm;
+  padding-bottom: 2.5mm;
   border-bottom: 1.5pt solid var(--navy);
   font-family: var(--font-display);
-  font-size: 8.6pt;
+  font-size: 9pt;
 }
 
 header.masthead .doc-title {
   font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.01em;
+  color: var(--navy);
+  letter-spacing: 0.01em;
 }
 
 header.masthead .doc-author {
   color: var(--ink-muted);
-  font-weight: 500;
 }
 
 footer.folio {
-  margin-top: auto;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding-top: 2mm;
+  padding-top: 2.5mm;
   border-top: 0.75pt solid var(--rule);
-  font-size: 7.8pt;
+  font-size: 8.2pt;
   color: var(--ink-muted);
-}
-
-footer.folio strong {
-  color: var(--ink);
-  font-weight: 600;
 }
 
 footer.folio .page-num {
@@ -132,474 +121,284 @@ footer.folio .page-num {
   color: var(--navy);
 }
 
-/* Asymmetric Hero + Spec Rail */
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.9fr 1fr;
-  gap: 5mm;
-  align-items: start;
+/* Page Intro */
+.page-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
 }
 
-.hero-copy h1 {
+.page-intro h1 {
   font-family: var(--font-display);
-  font-size: 19.6pt;
+  font-size: 23.5pt;
   font-weight: 700;
-  line-height: 1.14;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 2mm;
+  max-width: 186mm;
 }
 
-.hero-copy p {
-  font-size: 8.8pt;
-  line-height: 1.44;
+.sheet-cover .page-intro h1 {
+  font-size: 26pt;
+}
+
+.page-intro .lead {
+  font-size: 10.3pt;
+  line-height: 1.48;
   color: var(--ink-body);
+  max-width: 162mm;
 }
 
-.spec-rail {
-  border-left: 1pt solid var(--rule);
-  padding-left: 3.8mm;
-  display: grid;
-  gap: 1.3mm;
-  font-size: 7.8pt;
-  line-height: 1.32;
-}
-
-.spec-row {
-  display: grid;
-  grid-template-columns: 16mm 1fr;
-  gap: 2mm;
-  align-items: baseline;
-}
-
-.spec-row dt {
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-
-.spec-row dd {
-  margin: 0;
-  color: var(--ink);
-  font-weight: 500;
-}
-
-/* Section Headers */
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 3mm;
-  margin-bottom: 2mm;
-}
-
-.section-head h2 {
-  font-family: var(--font-display);
-  font-size: 10.8pt;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  color: var(--navy);
-}
-
-.section-head .meta {
-  font-size: 7.7pt;
+.context-line {
+  font-size: 8.6pt;
   color: var(--ink-muted);
 }
 
-.note {
-  margin-top: 1.8mm;
-  font-size: 7.8pt;
-  line-height: 1.38;
-  color: var(--ink-muted);
-}
-
-/* 6-Stage Horizontal Governance Pipeline */
-.pipeline {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 2.2mm;
-}
-
-.stage {
-  position: relative;
-  background: var(--surface);
-  border: 0.75pt solid var(--rule);
-  border-radius: 3px;
-  padding: 2.1mm 2.3mm 2.2mm;
-}
-
-.stage + .stage::before {
-  content: "›";
-  position: absolute;
-  left: -1.65mm;
-  top: 50%;
-  transform: translateY(-54%);
-  font-size: 9.5pt;
-  font-weight: 600;
-  color: #94a3b8;
-}
-
-.stage-num {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 7pt;
-  font-weight: 600;
-  color: var(--navy-accent);
-  margin-bottom: 0.6mm;
-}
-
-.stage strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 8.7pt;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 0.7mm;
-}
-
-.stage span {
-  display: block;
-  font-size: 7.2pt;
-  line-height: 1.28;
-  color: var(--ink-muted);
-}
-
-.stage.stage-final {
-  background: var(--navy);
-  border-color: var(--navy);
-}
-
-.stage.stage-final .stage-num {
-  color: var(--navy-border);
-}
-
-.stage.stage-final strong {
-  color: var(--paper);
-}
-
-.stage.stage-final span {
-  color: #dbe4f0;
-}
-
-/* 2-Up UI Evidence Plates */
-.plates-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4mm;
-}
-
-.plate-frame {
-  background: var(--surface);
-  border: 0.75pt solid var(--rule);
-  border-radius: 4px;
-  padding: 1mm;
-  height: 47.5mm;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Hero Visual Plates */
+.hero-frame {
+  border: 0.85pt solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper);
+  padding: 0;
   overflow: hidden;
 }
 
-.plate-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: top center;
-}
-
-.plates-grid figcaption {
-  margin-top: 1.8mm;
-  font-size: 7.9pt;
-  line-height: 1.36;
-  color: var(--ink-body);
-}
-
-.plates-grid figcaption strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-/* Citation Chain Technical Schematic */
-.callout-strip {
-  background: var(--surface);
-  border: 0.75pt solid var(--rule);
-  border-left: 2.5pt solid var(--navy);
-  border-radius: 3px;
-  padding: 2.8mm 3.6mm;
-}
-
-.callout-strip h3 {
-  font-family: var(--font-display);
-  font-size: 9.4pt;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 1.6mm;
-}
-
-.chain-nodes {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.8mm;
-  margin-bottom: 1.6mm;
-}
-
-.chain-node {
-  display: inline-block;
-  padding: 0.9mm 2.2mm;
-  background: var(--paper);
-  border: 0.75pt solid var(--navy-border);
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-size: 7.7pt;
-  font-weight: 600;
-  color: var(--navy);
-}
-
-.chain-arrow {
-  color: var(--ink-muted);
-  font-size: 8.5pt;
-  font-weight: 600;
-}
-
-.callout-strip p {
-  font-size: 8pt;
-  line-height: 1.38;
-  color: var(--ink-body);
-}
-
-/* Unified 4-Column Hairline Verification Strip */
-.kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75pt;
-  background: var(--rule);
-  border: 0.75pt solid var(--rule);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.kpi-cell {
-  background: var(--paper);
-  padding: 2.4mm 3mm;
-}
-
-.kpi-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5mm;
-  margin-bottom: 0.8mm;
-}
-
-.kpi-value {
-  font-family: var(--font-display);
-  font-size: 13.6pt;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-.kpi-label {
-  font-size: 7.5pt;
-  line-height: 1.28;
-  color: var(--ink-muted);
-}
-
-.pass-pill {
-  display: inline-block;
-  padding: 0.45mm 1.7mm;
-  border-radius: 99px;
-  background: var(--pass-bg);
-  border: 0.6pt solid var(--pass-border);
-  color: var(--pass-ink);
-  font-family: var(--font-sans);
-  font-size: 6.7pt;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-/* Confirmation & Live Demo QR Band */
-.demo-band {
-  display: grid;
-  grid-template-columns: 1fr 25mm;
-  gap: 4.5mm;
-  align-items: center;
-  padding-top: 2.5mm;
-  border-top: 0.6pt solid var(--rule-light);
-}
-
-.demo-band h3 {
-  font-family: var(--font-display);
-  font-size: 9.4pt;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 1.1mm;
-}
-
-.demo-band p {
-  font-size: 8.1pt;
-  line-height: 1.38;
-  color: var(--ink-body);
-}
-
-.demo-links {
-  margin-top: 1.8mm;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5mm 4mm;
-  font-size: 7.7pt;
-  color: var(--ink-muted);
-}
-
-.demo-links a {
-  font-family: var(--font-mono);
-  font-size: 7.4pt;
-  font-weight: 500;
-  color: var(--navy-accent);
-  border-bottom: 0.5pt solid var(--navy-border);
-}
-
-.qr-card {
-  width: 25mm;
-  border: 0.75pt solid var(--rule);
-  border-radius: 4px;
-  padding: 1.2mm;
-  background: var(--paper);
-  text-align: center;
-}
-
-.qr-card img {
+.hero-frame img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.qr-card span {
+.hero-workspace {
+  aspect-ratio: 16 / 10;
+}
+
+.hero-diff {
+  aspect-ratio: 1650 / 792;
+}
+
+.hero-bi {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.plate-caption {
+  margin-top: 2.4mm;
+  font-size: 9pt;
+  line-height: 1.44;
+  color: var(--ink-muted);
+}
+
+/* Page 1: 3 Big Scannable Numbers */
+.impact-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7mm;
+}
+
+.impact-item {
+  border-top: 1.5pt solid var(--navy);
+  padding-top: 3mm;
+}
+
+.impact-num {
+  font-family: var(--font-display);
+  font-size: 21pt;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.5mm;
+}
+
+.impact-num.is-pass {
+  color: var(--pass-ink);
+}
+
+.impact-label {
+  font-size: 9.2pt;
+  line-height: 1.38;
+  color: var(--ink-body);
+}
+
+/* Page 1: Live Demo & QR Strip */
+.demo-strip {
+  display: grid;
+  grid-template-columns: 1fr 27mm;
+  gap: 6mm;
+  align-items: center;
+  padding: 3.5mm 4.5mm;
+  background: var(--surface);
+  border: 0.75pt solid var(--rule);
+  border-radius: 4px;
+}
+
+.demo-strip h2 {
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1.5mm;
+}
+
+.demo-strip p {
+  font-size: 9pt;
+  line-height: 1.42;
+  color: var(--ink-body);
+  margin-bottom: 2mm;
+}
+
+.link-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  font-size: 8.6pt;
+  color: var(--ink-muted);
+}
+
+.link-stack a {
+  font-family: var(--font-mono);
+  font-size: 8.2pt;
+  color: var(--navy-accent);
+  border-bottom: 0.5pt solid var(--navy-border);
+}
+
+.qr-box {
+  width: 27mm;
+  padding: 1.5mm;
+  background: var(--paper);
+  border: 0.75pt solid var(--rule);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.qr-box img {
   display: block;
-  margin-top: 0.7mm;
-  font-size: 6.5pt;
+  width: 100%;
+  height: auto;
+}
+
+.qr-box span {
+  display: block;
+  margin-top: 1mm;
+  font-size: 7.2pt;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
-/* Page 2: Power BI 16:9 Showcase + 7-Rule Triage Rail */
-.bi-split {
+/* Page 2: 3-Step Workflow */
+.steps-row {
   display: grid;
-  grid-template-columns: 122mm 1fr;
-  gap: 4mm;
-  align-items: stretch;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5.5mm;
 }
 
-.bi-slot {
-  width: 122mm;
-  height: 68.6mm;
-  border: 1pt dashed var(--navy-border);
-  border-radius: 4px;
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 4mm 6mm;
+.step-block {
+  border-top: 1.5pt solid var(--navy);
+  padding-top: 3mm;
 }
 
-.bi-slot.bi-filled {
-  border-style: solid;
-  border-color: var(--rule);
-  padding: 0;
-  overflow: hidden;
-  background: var(--paper);
-}
-
-.bi-slot.bi-filled img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.bi-slot-badge {
+.step-num {
   display: inline-block;
-  padding: 0.7mm 2.4mm;
-  border-radius: 3px;
-  background: var(--navy-soft);
-  border: 0.6pt solid var(--navy-border);
-  color: var(--navy);
   font-family: var(--font-mono);
-  font-size: 7.1pt;
+  font-size: 8.2pt;
   font-weight: 600;
-  margin-bottom: 2.2mm;
+  color: var(--navy-accent);
+  margin-bottom: 1.2mm;
 }
 
-.bi-slot strong {
+.step-block h2 {
   font-family: var(--font-display);
-  font-size: 10.4pt;
+  font-size: 12pt;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 1.4mm;
 }
 
-.bi-slot p {
-  font-size: 7.7pt;
-  line-height: 1.38;
-  color: var(--ink-muted);
-  max-width: 96mm;
-}
-
-.bi-checklist {
-  margin-top: 2.4mm;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.4mm;
-}
-
-.bi-checklist span {
-  padding: 0.55mm 1.8mm;
-  border-radius: 3px;
-  background: var(--paper);
-  border: 0.6pt solid var(--rule);
-  font-family: var(--font-mono);
-  font-size: 6.8pt;
+.step-block p {
+  font-size: 9.2pt;
+  line-height: 1.42;
   color: var(--ink-body);
 }
 
-.triage-rail {
-  height: 68.6mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.8mm;
-}
-
-.triage-card {
-  flex: 1;
-  background: var(--paper);
+/* Page 2: Word Citation Trace Strip */
+.trace-panel {
+  background: var(--surface);
   border: 0.75pt solid var(--rule);
-  border-radius: 3px;
-  padding: 1.7mm 2.3mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  border-left: 3pt solid var(--navy);
+  border-radius: 4px;
+  padding: 4.5mm 5.5mm;
 }
 
-.triage-head {
+.trace-panel h2 {
+  font-family: var(--font-display);
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2.8mm;
+}
+
+.chain-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.4mm;
+  margin-bottom: 2.8mm;
+}
+
+.chain-pill {
+  display: inline-block;
+  padding: 1.4mm 3mm;
+  background: var(--paper);
+  border: 0.75pt solid var(--navy-border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 8.6pt;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.chain-sep {
+  color: var(--ink-muted);
+  font-size: 10pt;
+  font-weight: 600;
+}
+
+.trace-panel p {
+  font-size: 9.3pt;
+  line-height: 1.46;
+  color: var(--ink-body);
+}
+
+/* Page 3: Escalation Columns & Quiet Reconciliation */
+.triage-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5.5mm;
+}
+
+.triage-col {
+  border-top: 1.5pt solid var(--rule);
+  padding-top: 3mm;
+}
+
+.triage-col.sev-high-col { border-top-color: var(--danger-ink); }
+.triage-col.sev-med-col { border-top-color: var(--warn-ink); }
+.triage-col.sev-info-col { border-top-color: var(--navy); }
+
+.triage-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5mm;
-  margin-bottom: 0.7mm;
+  gap: 2mm;
+  margin-bottom: 2mm;
 }
 
-.sev-tag {
+.sev-pill {
   display: inline-block;
-  padding: 0.35mm 1.7mm;
+  padding: 0.6mm 2.2mm;
   border-radius: 3px;
-  font-size: 6.9pt;
+  font-size: 7.8pt;
   font-weight: 600;
   line-height: 1.15;
 }
@@ -609,160 +408,182 @@ footer.folio .page-num {
 .sev-info { background: var(--navy-soft); color: var(--navy-accent); border: 0.5pt solid var(--navy-border); }
 
 .triage-owner {
-  font-size: 7pt;
+  font-size: 8.6pt;
   font-weight: 600;
   color: var(--ink);
 }
 
-.triage-card p {
-  font-size: 7.15pt;
-  line-height: 1.28;
+.triage-col p {
+  font-size: 9.2pt;
+  line-height: 1.44;
   color: var(--ink-body);
 }
 
-/* Data & Benchmark Tables */
-table.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 8pt;
-}
-
-table.data-table th,
-table.data-table td {
-  padding: 1.15mm 2.2mm;
-  border-bottom: 0.6pt solid var(--rule-light);
-  text-align: left;
-  vertical-align: middle;
-}
-
-table.data-table thead th {
+.reconcile-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+  padding: 3.5mm 4.5mm;
   background: var(--surface);
-  color: var(--navy);
+  border: 0.75pt solid var(--rule);
+  border-radius: 4px;
+}
+
+.reconcile-bar strong {
+  display: block;
   font-family: var(--font-display);
+  font-size: 11pt;
+  color: var(--ink);
+  margin-bottom: 0.8mm;
+}
+
+.reconcile-bar span {
+  display: block;
+  font-size: 8.4pt;
+  color: var(--ink-muted);
+}
+
+/* Page 4: Visual Benchmark Bars */
+.bench-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5.5mm;
+}
+
+.bench-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+}
+
+.bench-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.bench-head h2 {
+  font-family: var(--font-display);
+  font-size: 11.2pt;
   font-weight: 700;
-  font-size: 7.9pt;
-  border-top: 1pt solid var(--navy);
-  border-bottom: 0.8pt solid var(--rule);
-}
-
-table.data-table .num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-table.data-table .strong-metric {
-  font-weight: 600;
   color: var(--ink);
 }
 
-/* Benchmark Micro-Bars */
-.score-cell {
+.bench-head .bench-sub {
+  font-size: 8.5pt;
+  color: var(--ink-muted);
+}
+
+.bar-pair {
   display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+}
+
+.bar-line {
+  display: grid;
+  grid-template-columns: 34mm 1fr 31mm;
   align-items: center;
-  justify-content: flex-end;
-  gap: 2.2mm;
+  gap: 3.5mm;
 }
 
-.score-text {
-  font-family: var(--font-mono);
-  font-size: 7.4pt;
-  white-space: nowrap;
-}
-
-.score-pass {
-  color: var(--pass-ink);
+.bar-who {
+  font-size: 8.8pt;
   font-weight: 600;
-}
-
-.score-gap {
-  color: var(--danger-ink);
-  font-weight: 600;
-}
-
-.score-warn {
-  color: var(--warn-ink);
-  font-weight: 600;
+  color: var(--ink-body);
 }
 
 .bar-track {
-  width: 19mm;
-  height: 2.1mm;
+  height: 4mm;
   background: var(--rule-light);
-  border-radius: 99px;
+  border-radius: 3px;
   overflow: hidden;
-  flex: none;
 }
 
 .bar-fill {
+  display: block;
   height: 100%;
-  border-radius: 99px;
+  border-radius: 3px;
 }
 
 .bar-pass { background: var(--pass-ink); }
 .bar-warn { background: var(--warn-ink); }
 .bar-gap { background: var(--danger-ink); }
 
-/* 3-Column Observed LLM Failure Mode Strip */
-.failures-grid {
-  margin-top: 2mm;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.6mm;
+.bar-val {
+  font-family: var(--font-mono);
+  font-size: 8.8pt;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
 }
 
-.failure-card {
+.val-pass { color: var(--pass-ink); }
+.val-warn { color: var(--warn-ink); }
+.val-gap { color: var(--danger-ink); }
+
+.bench-note {
+  font-size: 8.6pt;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Page 4: Two Failure Spotlights */
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5.5mm;
+}
+
+.spotlight-card {
   background: var(--surface);
   border: 0.75pt solid var(--rule);
-  border-radius: 3px;
-  padding: 1.9mm 2.4mm;
+  border-top: 2pt solid var(--danger-ink);
+  border-radius: 4px;
+  padding: 4mm 4.5mm;
 }
 
-.failure-card strong {
-  display: block;
-  font-size: 7.6pt;
-  font-weight: 600;
+.spotlight-card h3 {
+  font-family: var(--font-display);
+  font-size: 10.6pt;
+  font-weight: 700;
   color: var(--ink);
-  margin-bottom: 0.7mm;
+  margin-bottom: 1.8mm;
 }
 
-.failure-card .case-id {
+.spotlight-card .case-code {
   font-family: var(--font-mono);
+  font-size: 9pt;
   color: var(--danger-ink);
-  margin-right: 1mm;
+  margin-right: 1.5mm;
 }
 
-.failure-card p {
-  font-size: 7.3pt;
-  line-height: 1.32;
+.spotlight-card p {
+  font-size: 9.1pt;
+  line-height: 1.45;
   color: var(--ink-body);
 }
 
-/* Bottom 2-Column Engineering Role & Boundaries */
-.boundary-grid {
+/* Page 4: Role & Scope */
+.closing-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3.5mm;
+  gap: 6mm;
+  padding-top: 4mm;
+  border-top: 1pt solid var(--rule);
 }
 
-.boundary-box {
-  background: var(--surface);
-  border: 0.75pt solid var(--rule);
-  border-left: 2.5pt solid var(--navy);
-  border-radius: 3px;
-  padding: 2mm 3mm;
-}
-
-.boundary-box h3 {
+.closing-col h2 {
   font-family: var(--font-display);
-  font-size: 8.9pt;
+  font-size: 11pt;
   font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 0.8mm;
+  color: var(--navy);
+  margin-bottom: 1.8mm;
 }
 
-.boundary-box p {
-  font-size: 7.55pt;
-  line-height: 1.35;
+.closing-col p {
+  font-size: 9.1pt;
+  line-height: 1.48;
   color: var(--ink-body);
 }
 
@@ -776,7 +597,7 @@ table.data-table .strong-metric {
 
   .sheet {
     width: 100%;
-    height: 275mm;
+    height: 273mm;
     margin: 0;
     padding: 0;
     box-shadow: none;

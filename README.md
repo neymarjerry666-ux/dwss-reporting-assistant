@@ -2,9 +2,9 @@
 
 A static, local-first prototype for reviewing monthly construction reports. It answers a specific question for a site team. Which published records supported a claim at the reporting cutoff? The sample covers inspections, site diaries and safety findings on a fictional Hong Kong project.
 
-[Two-page case study (PDF)](evidence/p4/DWSS_Portfolio_Case_Study_EN.pdf) · [Print source](portfolio/DWSS_Portfolio_Case_Study_EN.html) · [Executive brief](docs/ONE_PAGE_EXECUTIVE_BRIEF.md)
+[Four-page case study (PDF)](evidence/p4/DWSS_Portfolio_Case_Study_EN.pdf) · [Print source](portfolio/DWSS_Portfolio_Case_Study_EN.html) · [Executive brief](docs/ONE_PAGE_EXECUTIVE_BRIEF.md)
 
-**Live demo** — [neymarjerry666-ux.github.io/dwss-reporting-assistant](https://neymarjerry666-ux.github.io/dwss-reporting-assistant/) (GitHub Pages verified; scannable QR included in the two-page case study PDF).
+**Live demo** — [neymarjerry666-ux.github.io/dwss-reporting-assistant](https://neymarjerry666-ux.github.io/dwss-reporting-assistant/) (GitHub Pages verified; scannable QR included in the four-page case study PDF).
 
 ## Workflow
 
